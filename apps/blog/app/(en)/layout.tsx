@@ -1,14 +1,8 @@
 import type { Metadata } from 'next';
 import '@blog/tokens/css';
 import '../globals.css';
-import {
-  SiteHeader,
-  SiteFooter,
-  ThemeProvider,
-  ModeToggle,
-  ThemeSelector,
-  LanguageToggle,
-} from '@/components/layout';
+import { ThemeProvider } from '@/components/layout';
+import { SiteFrame } from './SiteFrame';
 import { LanguageProvider } from '@/lib/i18n';
 import { SITE_AUTHOR, SITE_URL } from '@/lib/constants';
 import { JsonLd } from '@/components/seo';
@@ -45,16 +39,6 @@ export const metadata: Metadata = {
 
 interface EnRootLayoutProps {
   children: React.ReactNode;
-}
-
-function HeaderActions() {
-  return (
-    <div className="flex items-center gap-1">
-      <LanguageToggle />
-      <ThemeSelector />
-      <ModeToggle />
-    </div>
-  );
 }
 
 export default function EnRootLayout({ children }: EnRootLayoutProps) {
@@ -97,9 +81,7 @@ export default function EnRootLayout({ children }: EnRootLayoutProps) {
       <body className="flex min-h-screen flex-col overflow-x-clip bg-ground-primary text-figure-primary antialiased">
         <ThemeProvider>
           <LanguageProvider initialLanguage="en">
-            <SiteHeader actions={<HeaderActions />} />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <SiteFrame>{children}</SiteFrame>
           </LanguageProvider>
         </ThemeProvider>
       </body>

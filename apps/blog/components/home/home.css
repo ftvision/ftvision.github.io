@@ -1,0 +1,710 @@
+/* Keep the profile's paper and scale local to the English homepage. */
+.personal-home {
+  --ease: cubic-bezier(0.2, 0.76, 0.28, 1);
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+.personal-home[data-ready] {
+  -webkit-touch-callout: none;
+}
+.personal-home.no-pan {
+  touch-action: pinch-zoom;
+}
+.personal-home:not([data-ready]) .pet-layer {
+  visibility: hidden;
+}
+.personal-home:is(.holding, .navigating) {
+  user-select: none;
+}
+.personal-home:is(.holding, .navigating) .profile a {
+  pointer-events: none;
+}
+.personal-home button,
+.personal-home a {
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  touch-action: manipulation;
+}
+.personal-home button:focus-visible,
+.personal-home a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.personal-home svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.personal-home header {
+  position: relative;
+  margin-inline: auto;
+  width: var(--measure);
+  border-bottom: 1px solid var(--hairline);
+}
+.personal-home h1 {
+  margin: 0;
+  font: inherit;
+}
+.personal-home .profile {
+  width: var(--measure);
+  margin-inline: auto;
+  display: grid;
+  font-weight: 400;
+}
+.personal-home .profile section {
+  display: grid;
+  align-items: baseline;
+}
+.personal-home .profile h2,
+.personal-home .profile p,
+.personal-home .profile ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  list-style: none;
+}
+.personal-home .profile h2,
+.personal-home .years {
+  color: var(--muted);
+}
+.personal-home .profile ul {
+  display: grid;
+}
+.personal-home .profile li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+.personal-home .profile a {
+  position: relative;
+  display: inline-block;
+  justify-self: start;
+  max-width: 100%;
+}
+.personal-home .detail::before {
+  content: ', ';
+}
+.personal-home .years {
+  white-space: nowrap;
+  text-align: right;
+}
+.personal-home .letter,
+.personal-home .unit {
+  display: inline-block;
+  max-width: 100%;
+}
+.personal-home .unit {
+  justify-self: start;
+}
+.personal-home .word {
+  white-space: nowrap;
+}
+.personal-home .profile li .word {
+  display: inline-block;
+  white-space: normal;
+  max-width: 100%;
+}
+@media (max-width: 559px) {
+  .personal-home .detail::before {
+    content: none;
+  }
+}
+@media (max-width: 355px) {
+  .personal-home .profile li {
+    grid-template-columns: 1fr;
+    gap: 0.02em;
+  }
+}
+/* The label column is sized for "Latest writing" plus a real gutter.
+       Let the text size settle before the page reaches desktop width. */
+.personal-home {
+  --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --type: 0.921875rem; /* 14.75px at a 16px browser default */
+  --paper: #fcfbf9;
+  --ink: #32312f;
+  --heading: #22211f;
+  --muted: #706e69;
+  --detail: #64625e;
+  --hairline: #dfded9;
+  --copy-face: var(--sans);
+  --tracking: -0.01em;
+  --title-size: 1.075em;
+  --title-weight: 500;
+  --leading: 1.66;
+  --label-size: 0.875em;
+  --date-size: 0.86em;
+  --detail-size: 0.935em;
+  --width: 40em;
+  --gutter: 7.25em;
+  --section-gap: 44px;
+  --row-gap: 10px;
+  --intro-gap: 2.8em;
+  font: 400 var(--type)/1.5 var(--copy-face);
+  letter-spacing: var(--tracking);
+  color: var(--ink);
+  background-color: var(--paper);
+}
+.personal-home {
+  --measure: min(
+    var(--width),
+    100% - 2 * max(26px, env(safe-area-inset-left), env(safe-area-inset-right))
+  );
+}
+.personal-home header {
+  margin-top: max(env(safe-area-inset-top), clamp(48px, 11.7svh, 128px));
+  padding-bottom: clamp(12px, 1.65svh, 18px);
+  border-bottom-color: var(--hairline);
+}
+.personal-home h1 {
+  color: var(--heading);
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.personal-home .profile {
+  font-size: inherit;
+  line-height: calc(var(--leading) - 0.1);
+  margin-top: var(--intro-gap);
+  gap: var(--section-gap);
+  padding-bottom: max(52px, env(safe-area-inset-bottom));
+}
+.personal-home .profile section {
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+}
+.personal-home .profile p {
+  letter-spacing: inherit;
+  line-height: var(--leading);
+  text-wrap: balance;
+}
+.personal-home .profile h2 {
+  font-family: var(--sans);
+  font-size: var(--label-size);
+  letter-spacing: -0.002em;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.personal-home .profile ul {
+  row-gap: var(--row-gap);
+}
+.personal-home .profile li {
+  column-gap: 0.85em;
+}
+.personal-home .profile li a {
+  text-wrap: pretty;
+}
+.personal-home .profile .years {
+  font: 400 var(--date-size)/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.003em;
+}
+.personal-home .profile .detail {
+  font-size: var(--detail-size);
+  letter-spacing: -0.004em;
+  color: var(--detail);
+}
+.personal-home .profile a {
+  transition:
+    color 0.17s,
+    text-decoration-color 0.17s;
+}
+.personal-home .profile a:is(:hover, :focus-visible) {
+  color: var(--heading);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+.personal-home .cat {
+  font-family: var(--sans);
+}
+.personal-home .unit {
+  justify-self: start;
+}
+.personal-home .word {
+  white-space: nowrap;
+}
+@media (min-width: 560px) and (max-width: 620px) {
+  .personal-home {
+    --gutter: 6.8em;
+    --detail-size: 0.92em;
+  }
+  .personal-home {
+    --measure: min(
+      var(--width),
+      100% - 2 *
+        max(clamp(18px, 50vw - 263px, 26px), env(safe-area-inset-left), env(safe-area-inset-right))
+    );
+  }
+  .personal-home .profile li {
+    column-gap: 0.62em;
+  }
+}
+@media (min-width: 560px) {
+  .personal-home .profile .detail {
+    text-wrap: pretty;
+  }
+}
+@media (max-width: 559px) {
+  .personal-home {
+    --intro-gap: 2.25em;
+  }
+  .personal-home header {
+    margin-top: max(env(safe-area-inset-top), clamp(48px, 8svh, 80px));
+    padding-bottom: 12px;
+  }
+  .personal-home .profile section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.57em;
+  }
+  .personal-home .profile li {
+    column-gap: 0.68em;
+  }
+  .personal-home .profile li > div {
+    display: contents;
+  }
+  .personal-home .profile .detail {
+    grid-column: 1/-1;
+    grid-row: 2;
+    line-height: 1.5;
+  }
+  .personal-home .profile .years {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .personal-home .profile p,
+  .personal-home .profile li a {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 379px) {
+  .personal-home {
+    --measure: calc(100% - 2 * max(20px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  }
+  .personal-home .profile li {
+    column-gap: 0.55em;
+  }
+}
+@media (max-width: 355px) {
+  .personal-home .profile .years {
+    grid-area: 3 / 1;
+    text-align: left;
+  }
+  .personal-home .profile .reading .years {
+    grid-area: 2 / 1;
+  }
+}
+@media (max-height: 460px) {
+  .personal-home header {
+    margin-top: 43px;
+    padding-bottom: 10px;
+  }
+}
+/* Mochi and the live period after About */
+.personal-home .pet-layer {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  z-index: 1;
+  pointer-events: none;
+}
+.personal-home .meter,
+.personal-home nav {
+  z-index: 2;
+}
+.personal-home .period {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  background: #3e3733;
+  border-radius: 50%;
+}
+.personal-home .period.home {
+  background: var(--muted);
+  width: 2px;
+  height: 2px;
+  margin: 0.5px;
+}
+.personal-home .cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68px;
+  height: 46px;
+  border-radius: 45%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.personal-home #mochi {
+  display: block;
+  position: absolute;
+  width: 168px;
+  height: 100px;
+  bottom: -10px;
+  left: -50px;
+  pointer-events: none;
+}
+.personal-home .cat[data-pass],
+.personal-home.navigating .cat {
+  pointer-events: none;
+}
+.personal-home .hint,
+.personal-home .name {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 54%;
+  transform: translate(4px, -50%);
+  font-size: 0.9em;
+  line-height: 1;
+  opacity: 0;
+  color: #797976;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    transform 0.3s var(--ease);
+}
+.personal-home.show-hint .cat[data-space] .hint {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (hover: hover) {
+  .personal-home:not(.holding):not(.show-hint) .cat[data-space][aria-expanded='false']:hover .name {
+    opacity: 1;
+    transform: translate(0, -50%);
+    transition-delay: 0.28s;
+  }
+}
+.personal-home:has(.profile[data-over]) .period.home {
+  opacity: 0.29;
+}
+.personal-home .profile a.batted {
+  color: var(--ink);
+}
+.personal-home .profile a.batted::after {
+  position: absolute;
+  content: '';
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: currentColor;
+  transform-origin: var(--paw) center;
+  animation: mochi-line 1.02s ease-in-out both;
+}
+@keyframes mochi-line {
+  0% {
+    transform: scaleX(0.04);
+    opacity: 0;
+  }
+  32%,
+  55% {
+    transform: scaleX(1);
+    opacity: 0.58;
+  }
+  100% {
+    transform: scaleX(0.25);
+    opacity: 0;
+  }
+}
+/* The three leaves fan out around the same point as the hold indicator. */
+.personal-home .meter {
+  --ring: 22px;
+  width: var(--ring);
+  height: var(--ring);
+  margin: calc(var(--ring) * -0.5);
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.095s,
+    transform 0.15s var(--ease);
+}
+.personal-home .meter svg {
+  width: 100%;
+  height: 100%;
+}
+.personal-home .meter .arc {
+  fill: none;
+  stroke: #362321;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.personal-home.holding .meter {
+  opacity: 1;
+  transform: scale(1);
+}
+.personal-home.holding .arc {
+  animation: mochi-trace var(--fill-time) linear forwards;
+}
+@keyframes mochi-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.personal-home nav {
+  --cream: #fffaf3;
+  --apricot: #ffdfb3;
+  --stroke: #362321;
+  --spread: cubic-bezier(0.23, 0.86, 0.28, 1.13);
+  position: fixed;
+  width: 0;
+  height: 0;
+  font:
+    500 11.75px/14px ui-rounded,
+    'Hiragino Maru Gothic ProN',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.012em;
+  color: var(--stroke);
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 0.18s;
+}
+.personal-home nav.open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.personal-home nav .definitions {
+  position: absolute;
+  overflow: hidden;
+}
+.personal-home nav .item,
+.personal-home nav .close {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  border-radius: 50%;
+  color: var(--stroke);
+  outline: none;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+/* A full-size link for each sector. Only the inner illustration moves. */
+.personal-home .item::before {
+  content: '';
+  position: absolute;
+  left: -31px;
+  top: -20px;
+  width: 110px;
+  height: 112px;
+  transform: rotate(var(--angle));
+  transform-origin: 55px 44px;
+  clip-path: path(
+    'M44.67 92.58 L6.18 20.17 A104 104 0 0 1 103.82 20.17 L65.33 92.58 A22 22 0 0 0 44.67 92.58Z'
+  );
+  cursor: pointer;
+}
+.personal-home .open .item::before,
+.personal-home .open .close {
+  pointer-events: auto;
+}
+.personal-home .bloom {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: calc(24px - var(--dx)) calc(24px - var(--dy));
+  transform: rotate(var(--fold)) scale(0.35);
+  transition:
+    transform 0.17s var(--ease),
+    opacity 0.13s ease-in;
+}
+.personal-home .open .bloom {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.31s var(--spread),
+    opacity 0.13s ease-out;
+  transition-delay: calc(var(--i) * 14ms);
+}
+.personal-home .leaf {
+  position: absolute;
+  width: 110px;
+  height: 112px;
+  left: -31px;
+  top: -20px;
+  transform-origin: 55px 44px;
+  transform: rotate(var(--angle));
+  fill: var(--cream);
+  color: var(--stroke);
+  transition:
+    transform 0.2s var(--ease),
+    fill 0.12s linear;
+}
+.personal-home .hub {
+  stroke: var(--stroke);
+  stroke-width: 1.36;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.personal-home .item .ticks {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.09s,
+    transform 0.15s var(--ease);
+}
+.personal-home .icon-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.2s var(--ease);
+}
+.personal-home .drawing {
+  width: 31px;
+  height: 25.53px;
+  display: block;
+  pointer-events: none;
+}
+.personal-home svg.drawing {
+  fill: none;
+  stroke: var(--stroke);
+  stroke-width: 1.47;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.personal-home .drawing .pencil,
+.personal-home .drawing .top-book,
+.personal-home .portrait {
+  transform-origin: 50% 80%;
+  transition: transform 0.23s var(--spread);
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .leaf {
+  fill: var(--apricot);
+  transform: rotate(var(--angle)) translateY(-3px);
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .icon-group {
+  transform: translate(var(--lift-x), var(--lift-y));
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .ticks {
+  opacity: 1;
+  transform: none;
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .pencil {
+  transform: rotate(-12deg) translateY(-1px);
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .top-book {
+  transform: rotate(-5deg) translateY(-1.2px);
+}
+.personal-home
+  :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+  .portrait {
+  transform: rotate(8deg) translateY(-0.75px);
+}
+.personal-home .item:focus-visible .label {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.personal-home .item:active .icon-group {
+  transform: scale(0.96);
+}
+.personal-home .close svg {
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.6);
+  transition:
+    transform 0.17s var(--ease),
+    opacity 0.13s;
+}
+.personal-home .open .close svg {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.2s var(--spread),
+    opacity 0.1s;
+}
+.personal-home .hub {
+  fill: var(--cream);
+  transition: fill 0.14s;
+}
+.personal-home .close:is(:hover, :focus-visible) .hub {
+  fill: #ffbea8;
+}
+.personal-home nav .close:focus-visible .hub {
+  stroke-width: 2.3;
+}
+.personal-home .open .close:active svg {
+  transform: scale(0.91);
+}
+.personal-home header,
+.personal-home .profile {
+  transition: opacity 0.2s var(--ease);
+}
+.personal-home header.under-dial,
+.personal-home .profile[data-over] {
+  opacity: 0.29;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .personal-home nav {
+    font-size: 12px;
+  }
+  .personal-home .meter {
+    --ring: 24px;
+  }
+}
+@media (forced-colors: active) {
+  .personal-home .leaf,
+  .personal-home .hub,
+  .personal-home
+    :is(.item[data-picked], nav:not(:has(.item[data-picked])) .item:focus-visible)
+    .leaf {
+    fill: Canvas;
+  }
+  .personal-home nav .item:focus-visible,
+  .personal-home nav .close:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-home.holding .arc {
+    animation: mochi-trace var(--fill-time) steps(8) forwards;
+    animation-duration: var(--fill-time) !important;
+  }
+}

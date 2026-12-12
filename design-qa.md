@@ -1387,3 +1387,20 @@ final result: passed
 - Verified widths: 390, 640, 800, 801, 895, 896, 897, 900, 1024, and 1440px.
 
 final result: passed
+
+## English personal homepage — 2026-12-11
+
+The personal profile supersedes the 3D landing page at `/` only. Its system
+sans, 14.75px body at default zoom, 1.66 intro leading, 44px section gaps and
+10px list gaps are local to the homepage. The Chinese landing page and the
+publication studies keep their existing typography.
+
+- Compared the static export with the approved profile at 24 widths from
+  320px to 1440px, including 559, 560 and 561px. The first pass inherited
+  wider tracking in the introduction. With local tracking restored, the
+  heading, text runs and date columns matched within 0.5px.
+- Checked long press, touch, keyboard navigation, visible focus and the
+  ordinary links with JavaScript disabled. The original resize pass could
+  leave the resting cat over the name. In reduced motion the cat now follows
+  the right end of the header rule. The menu outlines are set directly on
+  the SVG path so the reused illustrations retain their ink strokes.
