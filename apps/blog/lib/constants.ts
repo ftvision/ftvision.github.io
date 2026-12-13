@@ -16,6 +16,11 @@ export function canonicalUrl(path: string): string {
   return `${SITE_URL}${canonicalPath(path)}`;
 }
 
+export const CURRENT_ROLE = {
+  organization: 'OpenAI',
+  title: 'Member of Technical Staff',
+} as const;
+
 export const SITE_AUTHOR = {
   name: 'Feitong Yang',
   url: canonicalUrl('/about'),

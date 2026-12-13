@@ -3,7 +3,19 @@ import { SIZE, U } from './mochi-art';
 
 // Coordinates in this module are relative to the paper, including its scroll offset.
 // The menu and the pointer supply viewport coordinates.
-export function startMotion({ page, header, cat, menu, profile, gesture, listen, signal, art }) {
+export function startMotion({
+  page,
+  header,
+  cat,
+  menu,
+  profile,
+  gesture,
+  listen,
+  signal,
+  art,
+  firstVisit,
+  onPaw,
+}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { ramp, smooth: ease, mix: lerp } = art;
   const arc = (t) => Math.sin(Math.PI * clamp(t, 0, 1)),
@@ -22,6 +34,7 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
     lastLink,
     visits = 0,
     stride = 0;
+  let approachEpoch;
   let here,
     model,
     openingBase,
@@ -133,6 +146,25 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
     cat.toggleAttribute('data-space', here.x > 146 && !overlap(here.x - 145, here.x - 34, 38));
   }
   function draw(pt, m) {
+    if (epoch === approachEpoch) {
+      // Keep the plume curled below the line above. The tip trails the hips.
+      const swing = Math.sin((pt.x - openingBase.x) / 21);
+      const hook = [
+        -60,
+        -5,
+        -132,
+        -48,
+        -126,
+        -98,
+        -120,
+        -156,
+        -60 + 12 * swing,
+        -158,
+        -47 + 20 * swing,
+        -112,
+      ];
+      m = { ...m, hy: Math.max(-136, m.hy), tail: hook.map((v, i) => lerp(v, m.tail[i], m.loaf)) };
+    }
     here = pt;
     model = m;
     moveLayer();
@@ -187,8 +219,11 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
       ...page.querySelectorAll(
         'h1 span,.profile .word,.profile .unit,.profile .detail,.profile .years',
       ),
-    ].map((el) => ({ el, ...paperBox(el) }));
+    ]
+      .filter((el) => !el.closest('[hidden]'))
+      .map((el) => ({ el, ...paperBox(el) }));
     spots = [...profile.querySelectorAll('a')].flatMap((link) => {
+      if (link.closest('[hidden]')) return [];
       const words = Array.from(link.querySelectorAll('.word'));
       return words.map((word) => ({ link, word, ...paperBox(word) }));
     });
@@ -330,6 +365,9 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
     if (document.hidden) pendingOpening = true;
     if (reduced.matches || document.hidden || !menu.inert || gesture.press) return;
     pendingOpening = false;
+    const firstWord = firstVisit?.querySelector('.word');
+    if (firstWord && paperBox(firstWord).top < page.scrollTop + page.clientHeight)
+      return visitFirst(firstWord);
     const token = interrupt();
     geometry();
     hunting = true;
@@ -600,7 +638,8 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
     if (!(await turnToward(token, pt.d, 415))) return false;
     const nose = { ...low, hy: -99, tilt: 13, nearX: 32, farX: 84, gy: 1.12, gx: 0.55 };
     if (!(await shift(token, 'sniff', nose, 470))) return false;
-    const taps = Math.random() > 0.54 ? 2 : 1;
+    const direct = link === firstVisit || link.matches('.reading-drum h2 a');
+    const taps = !direct && Math.random() > 0.54 ? 2 : 1;
     for (let i = 0; i < taps; i++) {
       let touched = false;
       if (
@@ -608,13 +647,13 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
           const r = arc(t) ** 1.5,
             m = { ...nose };
           m.nearX += r * 117;
-          m.nearY += r * 39 - arc(t * 2) * 47;
-          m.hy += 5 * r;
+          m.nearY += r * (direct ? 59 : 39) - arc(t * 2) * 47;
+          m.hy += (direct ? -8 : 5) * r;
           m.tilt += 3 * r;
           m.top -= 9 * r;
-          if (t > 0.45 && !touched) {
+          if (t > (direct ? 0.485 : 0.45) && !touched) {
             touched = true;
-            bat(link, word, index);
+            if (!onPaw?.(link)) bat(link, word, index);
           }
           draw(here, m);
         }))
@@ -623,6 +662,26 @@ export function startMotion({ page, header, cat, menu, profile, gesture, listen,
     }
     return shift(token, 'rise', stand, 490);
   }
+  // Optional opening beat for an interactive link. Use the same ground,
+  // walk cycle, contact pose and interruptible timeline as free exploration.
+  async function visitFirst(anchorWord) {
+    const token = interrupt();
+    approachEpoch = token;
+    const word = { ...paperBox(anchorWord), el: anchorWord };
+    const index = Math.floor(anchorWord.childElementCount / 2);
+    const x = word.left + ((index + 0.5) * word.width) / anchorWord.childElementCount;
+    const pt = pos(clamp(x + 26 * SIZE, 51, page.clientWidth - 51), word.top - 1.8, -1);
+    draw(pos(Math.min(page.clientWidth - 51, pt.x + 62), pt.y, -1), loaf);
+    if (!(await watch(token, 1560, 'loaf'))) return;
+    if (!(await shift(token, 'rise', stand, 550))) return;
+    if (!(await travel(token, pt, 67))) return;
+    if (!(await touchWord(token, { pt, word, link: firstVisit, index }))) return;
+    lastLink = firstVisit;
+    if (!(await shift(token, 'settle', loaf, 760))) return;
+    approachEpoch = undefined;
+    if (await watch(token, 4600, 'loaf')) explore();
+  }
+
   async function idle(token, nap = true) {
     if (token !== epoch || document.hidden || !menu.inert || reduced.matches) return;
     if (!clearSpace(here, nap)) {

@@ -1,0 +1,364 @@
+/* Keep the date column stable while the translation sign comes into view. */
+.ink-reader .archive {
+  max-width: var(--measure);
+  margin: auto;
+}
+.ink-reader .the-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px 22px;
+  margin-bottom: 52px;
+  flex-wrap: wrap;
+}
+.ink-reader .the-top h1 {
+  font: 500 var(--display)/1.5 var(--serif);
+  letter-spacing: -0.015em;
+}
+.ink-reader .the-top .home-link {
+  font: 400 14px/1.6 var(--sans);
+  color: var(--grey);
+}
+.ink-reader .the-top .page-lang {
+  color: var(--grey);
+  margin-left: auto;
+  align-self: center;
+}
+.ink-reader .years {
+  margin-block: 38px;
+}
+.ink-reader .archive .years h2 {
+  font: 400 13px/1.65 var(--sans);
+  color: var(--grey);
+  margin: 0 0 10px;
+}
+.ink-reader .year-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: baseline;
+  font: 400 var(--list-size)/var(--list-lead) var(--serif);
+  padding-block: 7px;
+}
+.ink-reader .year-row .work {
+  position: relative;
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ink-reader .work:before {
+  content: '';
+  position: absolute;
+  inset: -6px -2px;
+}
+.ink-reader .year-row time,
+.ink-reader .year-row .alt {
+  grid-area: 1/2;
+  justify-self: end;
+}
+.ink-reader .year-row time {
+  font: 400 12px/1.5 var(--sans);
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.13s;
+}
+.ink-reader .year-row .alt {
+  color: #666865;
+  opacity: 0;
+  visibility: hidden;
+  align-self: start;
+  margin-right: -7px;
+  transition:
+    opacity 0.15s,
+    visibility 0s 0.15s;
+}
+.ink-reader .tool {
+  position: relative;
+}
+.ink-reader .tool .glyph {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  flex: none;
+}
+.ink-reader .archive .tool {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 37px;
+  margin-block: -6px;
+}
+.ink-reader .the-top .page-lang.tool {
+  margin-right: -8px;
+}
+.ink-reader .archive .alt[hreflang='en']:is(:hover, :focus-visible) .translate path:not(:last-child),
+.ink-reader .archive .alt[hreflang='zh']:is(:hover, :focus-visible) .translate path:last-child {
+  stroke: #656964;
+}
+.ink-reader .year-row:focus-within .alt {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.ink-reader .year-row:focus-within:has(.alt) time {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ink-reader .year-row:has(.alt):hover time {
+    opacity: 0;
+  }
+  .ink-reader .year-row:hover .alt {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  .ink-reader .archive .tool:hover .glyph,
+  .ink-reader .bottom .tool:hover .glyph {
+    color: var(--pencil);
+  }
+  .ink-reader .work:hover,
+  .ink-reader .the-top .home-link:hover {
+    color: var(--title);
+    text-decoration: underline;
+    text-decoration-color: var(--pencil);
+    text-underline-offset: 0.28em;
+    text-decoration-thickness: 1px;
+  }
+}
+@media (max-width: 490px) {
+  .ink-reader .the-top {
+    margin-bottom: 34px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+  }
+  .ink-reader .the-top .page-lang {
+    justify-self: end;
+    margin-left: 0;
+  }
+  .ink-reader .the-top .home-link {
+    font-size: 13px;
+  }
+  .ink-reader .year-row {
+    column-gap: 14px;
+    padding-block: 8px;
+  }
+}
+
+/* The heading is the only bit of type that crosses the paper. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(ink-title) {
+  z-index: 2;
+  animation-duration: 315ms;
+  animation-timing-function: cubic-bezier(0.23, 0.72, 0.17, 1);
+}
+/* Only one outline while in flight, even when a date made the source wrap. */
+::view-transition-old(ink-title) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(ink-title) {
+  height: auto;
+  width: 100%;
+  animation: none;
+  object-position: left top;
+}
+:root[data-wrap]::view-transition-new(ink-title) {
+  width: auto;
+  transform-origin: left top;
+  animation: ink-rise 305ms cubic-bezier(0.23, 0.72, 0.17, 1);
+}
+:root[data-wrap][data-turn='back']::view-transition-new(ink-title) {
+  animation-name: ink-settle;
+}
+@keyframes ink-rise {
+  from {
+    transform: scale(0.86);
+  }
+}
+@keyframes ink-settle {
+  from {
+    transform: scale(1.15);
+  }
+}
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: out-sheet 108ms ease-out both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: in-sheet 178ms ease-out 136ms both;
+  mix-blend-mode: normal;
+}
+:root[data-turn='back']::view-transition-group(ink-title) {
+  animation-duration: 285ms;
+}
+:root[data-turn='back']::view-transition-new(root) {
+  animation-delay: 110ms;
+}
+@keyframes out-sheet {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes in-sheet {
+  from {
+    opacity: 0;
+  }
+}
+:root[data-turn] .work {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+.ink-reader :is(#opening, #closing):lang(zh) .group p > em:only-child {
+  font-style: normal;
+  color: #525653;
+}
+.ink-reader #options.plain:not(.show-index) {
+  width: max-content;
+}
+.ink-reader #options .bottom .tool {
+  min-width: 46px;
+  min-height: 40px;
+  justify-content: center;
+  padding-inline: 8px;
+}
+.ink-reader #options .bottom {
+  gap: 3px;
+}
+.ink-reader #options .home svg {
+  width: 19px;
+}
+.ink-reader #options .tool[data-hint]:after {
+  position: absolute;
+  content: attr(data-hint);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  font: 400 11.5px/1 var(--sans);
+  transition: opacity 0.13s;
+  pointer-events: none;
+}
+.ink-reader #options .tool .glyph {
+  transition: opacity 0.12s;
+}
+.ink-reader #options .tool[data-hint]:focus-visible:after {
+  opacity: 1;
+}
+.ink-reader #options .tool[data-hint]:focus-visible .glyph {
+  opacity: 0;
+}
+.ink-reader #options .bottom :lang(en)#tocButton {
+  min-width: 54px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ink-reader #options .tool[data-hint]:hover:after {
+    opacity: 1;
+    transition-delay: 0.36s;
+  }
+  .ink-reader #options .tool[data-hint]:hover .glyph {
+    opacity: 0;
+    transition-delay: 0.36s;
+  }
+}
+
+.ink-reader footer .index {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 42px;
+  margin-left: -9px;
+}
+.ink-reader footer .index:after {
+  content: attr(data-hint);
+  position: absolute;
+  top: 100%;
+  left: 10px;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.ink-reader footer .index:is(:hover, :focus-visible):after {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.ink-reader footer .other {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 400 14px/1.55 var(--serif);
+  color: #535653;
+  padding-block: 8px;
+}
+.ink-reader footer .other .glyph {
+  width: 19px;
+  color: var(--grey);
+  transition: transform 0.23s ease-out;
+}
+.ink-reader footer .other:is(:hover, :focus-visible) .glyph {
+  transform: translateX(3px);
+  color: var(--pencil);
+}
+.ink-reader .sign {
+  height: 28px;
+  width: 48px;
+  margin: clamp(41px, 6vh, 64px) auto clamp(51px, 8vh, 86px);
+  color: var(--pencil);
+  pointer-events: none;
+}
+.ink-reader .sign svg {
+  width: 100%;
+  stroke-width: 1.22;
+}
+.ink-reader .sign[data-mark='paw'] svg {
+  transform: rotate(-12deg);
+}
+.ink-reader .sign[data-mark='paw'] path {
+  fill: currentColor;
+  fill-opacity: 0.09;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-reader:not(.still) .sign.waiting svg {
+    visibility: hidden;
+  }
+  .ink-reader .sign.drawing-in path {
+    stroke-dasharray: 1;
+    animation: ink-sign var(--time) ease-in-out var(--delay) both;
+  }
+}
+@keyframes ink-sign {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+    fill-opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@media print {
+  .ink-reader .sign.waiting svg {
+    visibility: visible !important;
+  }
+}
+.ink-reader #options #language:is(:hover, :focus-visible) .glyph {
+  color: var(--pencil);
+}

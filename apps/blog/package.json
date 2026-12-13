@@ -32,6 +32,7 @@
   },
   "devDependencies": {
     "@blog/config": "workspace:*",
+    "@fontsource-variable/source-serif-4": "^5.2.9",
     "@fontsource/noto-serif-sc": "^5.2.9",
     "@fontsource/source-serif-pro": "^5.2.5",
     "@testing-library/jest-dom": "^6.0.0",

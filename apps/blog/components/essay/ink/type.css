@@ -1,0 +1,158 @@
+@font-face {
+  font-family: 'Ink Source Serif 4';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Ink Source Serif 4 Mixed';
+  font-style: normal;
+  font-weight: 200 800;
+  size-adjust: 96.5%;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-normal.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Ink Source Serif 4';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-italic.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Ink Source Serif 4 Mixed';
+  font-style: italic;
+  font-weight: 200 800;
+  size-adjust: 96.5%;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-standard-italic.woff2')
+    format('woff2');
+}
+@font-face {
+  font-family: 'Ink Noto SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../node_modules/@fontsource/noto-serif-sc/files/noto-serif-sc-chinese-simplified-400-normal.woff2')
+    format('woff2');
+}
+
+/* 清墨 / Essays. This is also the default scale read by the A panel.
+   Only literal numbers and px values for the adjustable type properties. */
+.ink-reader {
+  --sans:
+    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, 'PingFang SC', sans-serif;
+  --serif: 'Ink Source Serif 4', Georgia, 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
+  --body: var(--serif);
+  --paper: #fff;
+  --ink: #252626;
+  --title: #171818;
+  --secondary-title: #494d4a;
+  --grey: #737574;
+  --rule: #eeefee;
+  --pencil: #c68152;
+  --measure: 560px;
+  --ui-size: 14.5px;
+  --essay-size: 14.5px;
+  --essay-lead: 1.99;
+  --essay-gap: 20px;
+  --essay-width: var(--measure);
+  --essay-step: 0.75px;
+  --essay-tracking: 0px;
+  --subheading-step: 0.25px;
+  --title-min: 18px;
+  --title-step: 2.5px;
+  --title-top: clamp(48px, 9.5vh, 104px);
+  --title-gap: 23px;
+  --heading-lead: 1.55;
+  --heading-before: 50px;
+  --heading-after: 23px;
+  --subheading-before: 32px;
+  --subheading-after: 14px;
+  --heading-line: linear-gradient(
+    90deg,
+    transparent 11px,
+    #ebedeb 12px,
+    #f3f4f3 min(14em, 72%),
+    transparent min(23em, 100%)
+  );
+  --gutter: clamp(22px, 5vw, 32px);
+  --meta-size: 12.5px;
+  --note-size: 13.5px;
+  --list-size: 15px;
+  --list-lead: 1.65;
+
+  /* Manual overrides live on these aliases, never on the defaults. */
+  --size: var(--essay-size);
+  --lead: var(--essay-lead);
+  --gap: var(--essay-gap);
+  --width: var(--essay-width);
+  --tracking: var(--essay-tracking);
+  --step: var(--essay-step);
+  --heading: calc(var(--size) + var(--step));
+  --display: max(var(--title-min), var(--size) + var(--title-step), var(--heading) + 0.75px);
+  --subheading: calc(var(--size) + var(--subheading-step));
+}
+.ink-reader:lang(zh) {
+  --song: 'Ink Source Serif 4 Mixed', Georgia, 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
+  --noto: 'Ink Source Serif 4 Mixed', 'Ink Noto SC', 'Songti SC', serif;
+  --fang: 'Ink Source Serif 4 Mixed', STFangsong, FangSong, 'Songti SC', serif;
+  --kai: 'Ink Source Serif 4 Mixed', 'Kaiti SC', STKaiti, KaiTi, 'Songti SC', serif;
+  --body: var(--song);
+  --essay-size: 14px;
+  --essay-lead: 2;
+  --essay-tracking: 1.5px;
+  --essay-gap: 22px;
+  --essay-step: 1.5px;
+  --subheading-step: 0.5px;
+  --heading-before: 46px;
+  --heading-after: 19px;
+}
+.ink-reader:lang(zh)[data-face='noto'] {
+  --body: var(--noto);
+}
+.ink-reader:lang(zh)[data-face='fang'] {
+  --body: var(--fang);
+}
+.ink-reader:lang(zh)[data-face='kai'] {
+  --body: var(--kai);
+}
+.ink-reader[data-face='sans'] {
+  --body: var(--sans);
+  --essay-tracking: -0.1px;
+  --essay-size: 14.75px;
+  --essay-lead: 1.66;
+  --essay-gap: 21px;
+  --essay-width: 550px;
+}
+.ink-reader[data-face='sans']:lang(zh) {
+  --essay-tracking: 0px;
+  --essay-size: 15px;
+  --essay-lead: 1.8;
+  --essay-gap: 19px;
+}
+@media (max-width: 1099px) {
+  .ink-reader {
+    --title-top: clamp(26px, 5.2svh, 58px);
+  }
+}
+@media (max-width: 570px) {
+  .ink-reader {
+    --title-min: 17.5px;
+    --title-step: 2px;
+  }
+  .ink-reader,
+  .ink-reader:lang(zh) {
+    --heading-before: 42px;
+    --heading-after: 18px;
+  }
+}
+@media (max-width: 364px) {
+  .ink-reader {
+    --gutter: 17px;
+  }
+}

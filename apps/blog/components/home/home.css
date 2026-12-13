@@ -135,7 +135,7 @@
 .personal-home {
   --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
   --type: 0.921875rem; /* 14.75px at a 16px browser default */
-  --paper: #fcfbf9;
+  --paper: #fff;
   --ink: #32312f;
   --heading: #22211f;
   --muted: #706e69;
@@ -706,5 +706,98 @@
   .personal-home.holding .arc {
     animation: mochi-trace var(--fill-time) steps(8) forwards;
     animation-duration: var(--fill-time) !important;
+  }
+}
+
+/* Both faces reserve the same space. Only the current one has active links. */
+.personal-home .reading-drum {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.personal-home .reading-drum > section {
+  grid-area: 1 / 1;
+  align-content: start;
+}
+.personal-home .reading-drum > section[hidden] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.personal-home .reading-drum .drum-toggle:not([hidden]) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  opacity: 0.6;
+  transition: opacity 0.18s;
+}
+.personal-home .drum-toggle svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  fill: none;
+}
+.personal-home .drum-toggle path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .personal-home .reading-drum .drum-toggle:not([hidden]) {
+    opacity: 0;
+  }
+  .personal-home .reading-drum:is(:hover, :focus-within) .drum-toggle {
+    opacity: 0.58;
+  }
+}
+.personal-home .reading-drum .drum-toggle:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .personal-home .reading-drum.rolling > section[hidden] {
+    visibility: visible;
+  }
+  .personal-home .reading-drum.rolling :is(.letter, time) {
+    animation: home-roll-in 530ms linear var(--roll-delay) both;
+  }
+  .personal-home .reading-drum.rolling [hidden] :is(.letter, time) {
+    animation-name: home-roll-away;
+  }
+}
+@keyframes home-roll-away {
+  0% {
+    transform: perspective(80px) translateY(0) rotateX(0);
+    animation-timing-function: cubic-bezier(0.36, 0, 0.71, 0.47);
+  }
+  28% {
+    opacity: 0.84;
+  }
+  55%,
+  100% {
+    transform: perspective(80px) translateY(-59%) rotateX(84deg);
+    opacity: 0;
+  }
+}
+@keyframes home-roll-in {
+  0%,
+  23% {
+    transform: perspective(80px) translateY(62%) rotateX(-84deg);
+    opacity: 0;
+  }
+  35% {
+    transform: perspective(80px) translateY(49%) rotateX(-62deg);
+    opacity: 0.28;
+    animation-timing-function: cubic-bezier(0.2, 0.74, 0.34, 1);
+  }
+  80% {
+    transform: perspective(80px) translateY(-4%) rotateX(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(80px) translateY(0) rotateX(0);
   }
 }
