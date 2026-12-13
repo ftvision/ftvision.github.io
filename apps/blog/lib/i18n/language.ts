@@ -65,22 +65,11 @@ export function applyLanguage(lang: Language): void {
   document.documentElement.dataset.language = lang;
 }
 
-/**
- * Get the resolved language (stored > URL > default)
- */
+/** An explicit URL always determines the current edition. */
 export function getResolvedLanguage(): Language {
-  const stored = getStoredLanguage();
-  if (stored) return stored;
-
-  // Check URL path for /zh prefix
-  if (typeof window !== 'undefined') {
-    const path = window.location.pathname;
-    if (path.startsWith('/zh')) {
-      return 'zh';
-    }
-  }
-
-  return DEFAULT_LANGUAGE;
+  return typeof window === 'undefined'
+    ? DEFAULT_LANGUAGE
+    : getLanguageFromPath(window.location.pathname);
 }
 
 /**

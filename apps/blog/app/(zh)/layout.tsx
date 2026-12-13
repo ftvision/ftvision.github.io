@@ -65,12 +65,6 @@ export default function ZhRootLayout({ children }: ZhRootLayoutProps) {
                     document.documentElement.dataset.mode = 'dark';
                   }
                   document.documentElement.dataset.theme = theme;
-
-                  const lang = localStorage.getItem('language-preference');
-                  if (lang) {
-                    document.documentElement.lang = lang;
-                    document.documentElement.dataset.language = lang;
-                  }
                 } catch (e) {}
               })();
             `,

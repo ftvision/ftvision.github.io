@@ -13,7 +13,7 @@ import {
 // persists when readers follow a link or return via browser history.
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const standalone = path === '/' || /^\/(?:zh\/)?essays(?:\/|$)/.test(path);
+  const standalone = /^\/(?:zh\/?)?$/.test(path) || /^\/(?:zh\/)?essays(?:\/|$)/.test(path);
   return (
     <>
       {!standalone && (

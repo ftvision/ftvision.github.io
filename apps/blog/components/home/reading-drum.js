@@ -6,6 +6,8 @@ export function mountReadingDrum(page, listen, signal) {
 
   const [series, digest] = drum.querySelectorAll('section');
   const toggle = drum.querySelector('button');
+  const showDigest = toggle.getAttribute('aria-label');
+  const showSeries = toggle.dataset.showSeries;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let active = series;
   let visible = false;
@@ -71,7 +73,7 @@ export function mountReadingDrum(page, listen, signal) {
     active = active === series ? digest : series;
     active.hidden = false;
     active.inert = false;
-    toggle.setAttribute('aria-label', active === series ? 'Show Digest' : 'Show Series');
+    toggle.setAttribute('aria-label', active === series ? showDigest : showSeries);
     positionToggle();
     if (!reduced.matches && drum.getAnimations) roll();
     schedule();
@@ -80,7 +82,9 @@ export function mountReadingDrum(page, listen, signal) {
   const observer = new IntersectionObserver(
     ([entry]) => {
       visible = entry.intersectionRatio >= 0.94;
-      schedule(lastTurn < 0 ? 6800 : rotation);
+      // Give the opening chase the first turn. The normal interval doubles
+      // as a fallback when a reader interrupts Mochi or scrolls past her.
+      schedule();
     },
     { threshold: [0, 0.94, 1] },
   );
@@ -107,7 +111,7 @@ export function mountReadingDrum(page, listen, signal) {
       series.inert = false;
       digest.inert = false;
       digest.hidden = true;
-      toggle.setAttribute('aria-label', 'Show Digest');
+      toggle.setAttribute('aria-label', showDigest);
     },
     { once: true },
   );

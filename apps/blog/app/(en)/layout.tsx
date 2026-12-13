@@ -43,7 +43,7 @@ interface EnRootLayoutProps {
 
 export default function EnRootLayout({ children }: EnRootLayoutProps) {
   return (
-    <html lang="en" data-theme="nyt" data-mode="light" suppressHydrationWarning>
+    <html lang="en" data-theme="nyt" data-mode="light" data-language="en" suppressHydrationWarning>
       <head>
         <link
           rel="alternate"
@@ -66,12 +66,6 @@ export default function EnRootLayout({ children }: EnRootLayoutProps) {
                     document.documentElement.dataset.mode = 'dark';
                   }
                   document.documentElement.dataset.theme = theme;
-
-                  const lang = localStorage.getItem('language-preference');
-                  if (lang) {
-                    document.documentElement.lang = lang;
-                    document.documentElement.dataset.language = lang;
-                  }
                 } catch (e) {}
               })();
             `,

@@ -65,6 +65,10 @@
   "series.results": "{count} 个系列",
   "series.results.singular": "1 个系列",
 
+  "home.intro": "我学的是认知心理学，现在做 AI 智能体和开发者工具。我在这里写人和机器如何思考。",
+  "home.writing": "最近文章",
+  "home.work": "工作",
+  "home.education": "教育",
   "home.recentEssays": "最近文章",
   "home.viewAll": "查看全部文章",
   "home.browseAll": "浏览全部文章",

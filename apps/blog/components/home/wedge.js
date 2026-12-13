@@ -168,6 +168,7 @@ export function mountHome(page, visit) {
     pick(-1);
 
     page.classList.add('navigating');
+    header.inert = true;
     profile.inert = true;
     menu.inert = false;
     cat.setAttribute('aria-expanded', 'true');
@@ -189,6 +190,7 @@ export function mountHome(page, visit) {
     menu.inert = true;
     menu.classList.remove('open');
     header.classList.remove('under-dial');
+    header.inert = false;
     profile.removeAttribute('data-over');
     profile.inert = false;
     page.classList.remove('navigating');
@@ -205,7 +207,7 @@ export function mountHome(page, visit) {
     if (menu.contains(event.target)) return;
     const wasOpen = !menu.inert;
     if (wasOpen) dismiss();
-    if (event.target.closest('.profile a')) return;
+    if (event.target.closest('a')) return;
     hint(false);
     const { clientX: x, clientY: y, pointerId: id } = event;
     gesture.press = {
@@ -348,6 +350,7 @@ export function mountHome(page, visit) {
     clearTimeout(openTimer);
     clearTimeout(windupTimer);
     motion.dispose();
+    header.inert = false;
     profile.inert = false;
     profile.removeAttribute('data-over');
     header.classList.remove('under-dial');

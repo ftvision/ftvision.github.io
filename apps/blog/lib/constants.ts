@@ -23,6 +23,7 @@ export const CURRENT_ROLE = {
 
 export const SITE_AUTHOR = {
   name: 'Feitong Yang',
+  nameZh: '杨斐曈',
   url: canonicalUrl('/about'),
 } as const;
 
