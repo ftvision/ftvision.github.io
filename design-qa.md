@@ -1437,3 +1437,12 @@ faces and sizes. The preferences are separate for each language and face.
   menu. The menu now compares the current scroll position with the position
   when it opened. In narrow Chinese paragraphs the note marker stays with
   the preceding text. Static pages retain the full text without JavaScript.
+
+## Homepage work history — 2026-12-12
+
+OpenAI appears first. Fundamental Research Labs ends in 2026, and Citadel
+and Google remain visible. Checked the four rows at 25 widths from 320px to
+1440px, including 559, 560 and 561px. The existing stacked and inline layouts
+kept the dates clear of the text, with no horizontal overflow. Checked both
+About pages and the Storybook experience list. The new role has no disclosure
+until there are details to show.
