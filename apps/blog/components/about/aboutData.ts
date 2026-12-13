@@ -34,9 +34,11 @@ export const contactInfo = {
 };
 
 // Social links
+export const xHandle = 'feitong_yang';
 export const socialLinks = {
+  x: `https://x.com/${xHandle}`,
   linkedin: 'https://www.linkedin.com/in/feitong-yang-88088a55/',
-  googleScholar: 'http://scholar.google.com/citations?user=94Xx9u0AAAAJ',
+  googleScholar: 'https://scholar.google.com/citations?user=94Xx9u0AAAAJ',
   neuroTree: 'http://neurotree.org/neurotree/tree.php?pid=65050',
 };
 
@@ -496,6 +498,7 @@ export const failedJobs = {
       location: 'Palo Alto, CA, U.S.A.',
       role: 'Founding Engineer',
       year: '2026',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -517,6 +520,7 @@ export const failedJobs = {
       location: 'San Francisco, CA, U.S.A.',
       role: 'Member of Technical Staff',
       year: '2026',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -566,6 +570,7 @@ export const failedJobs = {
       location: 'Chicago, IL, U.S.A.',
       role: 'Software Developer',
       year: '2024',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -594,6 +599,7 @@ export const failedJobs = {
       location: 'Chicago, IL, U.S.A.',
       role: 'Quantitative Developer',
       year: '2017',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -601,6 +607,7 @@ export const failedJobs = {
       location: 'New York, NY, U.S.A.',
       role: 'Software Developer',
       year: '2017',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -657,6 +664,7 @@ export const failedJobs = {
       location: 'Mountain View, CA, U.S.A.',
       role: 'Data Science Intern',
       year: '2015',
+      decision: 'silent' as const,
       result: 'Silently Rejected with no further decisions after contacted by recruiter',
     },
   ],
@@ -666,6 +674,7 @@ export const failedJobs = {
       location: 'Palo Alto, CA, U.S.A.',
       role: '创始工程师',
       year: '2026',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {
@@ -687,6 +696,7 @@ export const failedJobs = {
       location: 'San Francisco, CA, U.S.A.',
       role: '技术团队成员',
       year: '2026',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {
@@ -736,6 +746,7 @@ export const failedJobs = {
       location: 'Chicago, IL, U.S.A.',
       role: '软件开发工程师',
       year: '2024',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {
@@ -764,6 +775,7 @@ export const failedJobs = {
       location: 'Chicago, IL, U.S.A.',
       role: 'Quantitative Developer',
       year: '2017',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {
@@ -771,6 +783,7 @@ export const failedJobs = {
       location: 'New York, NY, U.S.A.',
       role: 'Software Developer',
       year: '2017',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {
@@ -827,6 +840,7 @@ export const failedJobs = {
       location: 'Mountain View, CA, U.S.A.',
       role: 'Data Science Intern',
       year: '2015',
+      decision: 'silent' as const,
       result: '招聘人员联系后石沉大海',
     },
   ],
@@ -840,6 +854,7 @@ export const failedEducation = {
       location: 'Houston, TX, U.S.A.',
       program: 'Ph.D. Neuroscience',
       year: '2013',
+      decision: 'declined' as const,
       result: 'Declined the offer',
     },
     {
@@ -898,6 +913,7 @@ export const failedEducation = {
       location: 'Houston, TX, U.S.A.',
       program: '神经科学博士',
       year: '2013',
+      decision: 'declined' as const,
       result: '拒绝了offer',
     },
     {

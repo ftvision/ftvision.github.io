@@ -3,7 +3,7 @@ import { AboutPage } from '@/components/pages';
 
 export const metadata: Metadata = {
   title: '关于',
-  description: '关于 Feitong Yang — 职业、背景和兴趣。',
+  description: '杨斐曈的失败简历，以及在北大和约翰霍普金斯研究认知心理学的那些年。',
   alternates: {
     canonical: '/zh/about/',
     languages: {

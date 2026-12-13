@@ -3,7 +3,8 @@ import { AboutPage } from '@/components/pages';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About Feitong Yang - career, background, and interests.',
+  description:
+    'Feitong Yang’s résumé of failures and his past life as a cognitive psychologist at Peking University and Johns Hopkins.',
   alternates: {
     canonical: '/about/',
     languages: {

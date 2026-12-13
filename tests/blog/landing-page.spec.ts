@@ -8,13 +8,13 @@ const editions = [
     lang: 'en',
     path: '/',
     name: 'Feitong Yang',
-    sections: ['About', 'Latest writing', 'Series', 'Work', 'Education'],
+    sections: ['About', 'Latest writing', 'Series', 'Work', 'Education', 'Elsewhere'],
   },
   {
     lang: 'zh',
     path: '/zh/',
     name: '杨斐曈',
-    sections: ['关于', '最近文章', '系列', '工作', '教育'],
+    sections: ['关于', '最近文章', '系列', '工作', '教育', '在别处'],
   },
 ];
 
@@ -31,6 +31,15 @@ test.describe('Server-rendered homepages', () => {
       for (const section of ['about', 'essays', 'series']) {
         await expect(main.locator(`h2 a[href="${path}${section}/"]`)).toBeVisible();
       }
+      const social = main.locator('section[aria-labelledby="elsewhere"]');
+      const x = social.getByRole('link', { name: 'X, @feitong_yang' });
+      const linkedin = social.getByRole('link', { name: 'LinkedIn, Feitong Yang' });
+      await expect(x).toHaveAttribute('href', 'https://x.com/feitong_yang');
+      await expect(linkedin).toHaveAttribute(
+        'href',
+        'https://www.linkedin.com/in/feitong-yang-88088a55/',
+      );
+      await expect(main.getByRole('link', { name: 'Google Scholar' })).toHaveCount(0);
       const essays = main.locator(`li a[href^="${path}essays/"]`);
       await expect(essays).toHaveCount(3);
       await expect(main.locator(`li a[href^="${path}series/"]`).first()).toBeVisible();

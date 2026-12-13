@@ -1,0 +1,350 @@
+.ink-about .failure-letters {
+  margin-block: 46px 32px;
+}
+.ink-about .mail-top,
+.ink-about .attempt-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ink-about .mail-top h2,
+.ink-about .attempt-title h3 {
+  font: 500 var(--display)/1.5 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.ink-about .mail-intro {
+  margin-top: 8px;
+}
+.ink-about .mail-switch,
+.ink-about .letter-pick {
+  display: none;
+}
+.ink-about .mail-grid {
+  display: grid;
+  gap: 29px;
+  margin-top: 30px;
+}
+.ink-about .attempt {
+  overflow-wrap: anywhere;
+}
+.ink-about .attempt-title h3 {
+  font-size: calc(var(--list-size) + 1px);
+}
+.ink-about :is(.attempt-detail, .credit) {
+  font: 400 var(--note-size)/1.65 var(--sans);
+  color: var(--grey);
+  margin-top: 3px;
+  text-wrap: pretty;
+}
+.ink-about .attempt .writing {
+  margin-top: 8px;
+}
+.ink-about .postscript {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 5px;
+  color: var(--secondary-title);
+  font: italic 400 var(--list-size)/1.65 var(--serif);
+}
+.ink-about .postscript:lang(zh) {
+  font:
+    400 15px/1.7 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    var(--body);
+}
+.ink-about .postscript svg {
+  flex: none;
+  color: var(--pencil);
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.ink-about .postscript a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.3em;
+}
+.ink-about .postscript a:is(:hover, :focus-visible) {
+  text-decoration-color: var(--pencil);
+}
+.ink-about .credit {
+  margin-top: 36px;
+}
+
+/* The list is the fallback. Each native radio opens the same entry in place,
+   so keyboard selection and the full archive work before hydration too. */
+@supports selector(:has(input:checked)) {
+  .ink-about .mail-switch {
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    margin-block: -10px;
+    padding-left: 6px;
+    color: var(--grey);
+    font: 400 var(--meta-size)/1.5 var(--sans);
+    cursor: pointer;
+  }
+  .ink-about .mail-switch:hover {
+    color: var(--ink);
+  }
+  .ink-about .mail-switch .glyph {
+    width: 20px;
+    height: 20px;
+  }
+  .ink-about .mail-switch:not(:has(:checked)) .to-mail,
+  .ink-about .mail-switch:has(:checked) :is(.to-list, .contents) {
+    display: none;
+  }
+  .ink-about .failure-letters input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    touch-action: manipulation;
+  }
+  .ink-about .failure-letters label:has(:focus-visible) {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  .ink-about .failure-letters:not(:has(.mail-switch :checked)) {
+    --columns: 12;
+    --letter-height: 42px;
+  }
+  .ink-about .failure-letters:not(:has(.mail-switch :checked)) .mail-grid {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 0;
+    margin: 21px -8px 0;
+  }
+  .ink-about .failure-letters:not(:has(.mail-switch :checked)) .mail-entry {
+    display: contents;
+  }
+  .ink-about .failure-letters:not(:has(.mail-switch :checked)) .letter-pick {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--letter-height);
+    color: var(--outline, #8e8c85);
+    cursor: pointer;
+  }
+  .ink-about .failure-letters:not(:has(.mail-switch :checked)) .letter-body {
+    grid-column: 1/-1;
+    order: 1;
+    margin: 28px 8px 0;
+    min-height: 125px;
+  }
+  .ink-about
+    .failure-letters:not(:has(.mail-switch :checked))
+    :is(.credit, .mail-entry:not(:has(:checked)) .letter-body) {
+    display: none;
+  }
+  .ink-about .mail {
+    width: min(76%, 33px);
+    stroke-width: 1.22;
+    transform: rotate(var(--angle, -4deg)) translateY(var(--lift, var(--offset, 0)));
+  }
+  .ink-about .mail-entry:nth-child(3n + 2) {
+    --angle: 5deg;
+    --offset: 1px;
+  }
+  .ink-about .mail-entry:nth-child(3n) {
+    --angle: 1deg;
+    --offset: -1px;
+  }
+  .ink-about .mail-entry:nth-child(5n) {
+    --angle: -8deg;
+    --offset: 1px;
+  }
+  .ink-about .mail-entry:nth-child(7n) {
+    --angle: 8deg;
+  }
+  .ink-about .mail-entry:nth-child(4n) {
+    --angle: -1deg;
+  }
+  .ink-about .mail :is(.back, .flap, .pocket) {
+    fill: var(--paper);
+  }
+  .ink-about .mail .flap {
+    transform-origin: 18px 8.6px;
+  }
+  .ink-about .mail .letter {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .ink-about .mail .seam {
+    opacity: 0.65;
+  }
+  .ink-about .mail .seal {
+    stroke: none;
+    fill: var(--pencil);
+  }
+  .ink-about .letter-pick:has(:checked) .mail {
+    transform: translateY(-1px) rotate(-3deg);
+    color: #aa6233;
+  }
+  .ink-about .letter-pick:has(:checked) .flap {
+    transform: scaleY(-0.9);
+    fill: #f6dcc7;
+  }
+  .ink-about .letter-pick:has(:checked) .letter {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  .ink-about .letter-pick:has(:checked) .seal {
+    opacity: 0;
+  }
+  .ink-about .letter-pick:has(:checked) .pocket {
+    fill: #fce9d6;
+  }
+  @media (hover: hover) {
+    .ink-about .letter-pick:hover:not(:has(:checked)) .mail {
+      color: var(--ink);
+      transform: translateY(-3px) rotate(-3deg);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-about .mail {
+      transition:
+        color 0.16s,
+        transform 0.2s ease-out;
+    }
+    .ink-about .mail .flap {
+      transition: transform 0.18s 0.06s ease-in-out;
+    }
+    .ink-about .mail .letter {
+      transition:
+        opacity 0.07s,
+        transform 0.13s;
+    }
+    .ink-about .letter-pick:has(:checked) .flap {
+      transition-delay: 0s;
+    }
+    .ink-about .letter-pick:has(:checked) .letter {
+      transition:
+        opacity 0.08s 0.1s,
+        transform 0.24s 0.1s cubic-bezier(0.18, 0.8, 0.36, 1.2);
+    }
+    .ink-about .letter-pick:has(:checked) + .letter-body .attempt {
+      animation: read-letter 0.18s ease-out;
+    }
+    .ink-about .letter-pick:has(:checked) + .letter-body .postscript svg path {
+      stroke-dasharray: 1;
+      animation: draw-reply 0.32s 0.17s ease backwards;
+    }
+    @keyframes read-letter {
+      from {
+        opacity: 0.25;
+      }
+    }
+    @keyframes draw-reply {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+  /* Offers I declined show the address side. The unanswered letter is penciled
+   in dashes. School applications and submissions keep their own stationery. */
+  .ink-about .mail .stamp {
+    stroke: #718e82;
+    fill: #dce9e0;
+  }
+  .ink-about .mail .clip {
+    stroke: #698499;
+    stroke-width: 1.65;
+  }
+  .ink-about .mail .airmail {
+    stroke: #789493;
+    stroke-width: 2;
+  }
+  .ink-about
+    [data-decision='silent']
+    .letter-pick:not(:has(:checked))
+    .mail
+    :is(.back, .flap, .pocket, .seam) {
+    stroke-dasharray: 2.7 3.3;
+  }
+  .ink-about .letter-pick:has(:checked) .mail :is(.address, .clip, .airmail) {
+    opacity: 0;
+  }
+  .ink-about .mail-intro span {
+    white-space: nowrap;
+    position: relative;
+  }
+  .ink-about
+    .failure-letters:not(:has(.mail-switch :checked)):has([data-decision='received'] :checked)
+    .received::after,
+  .ink-about
+    .failure-letters:not(:has(.mail-switch :checked)):has([data-decision='declined'] :checked)
+    .declined::after,
+  .ink-about
+    .failure-letters:not(:has(.mail-switch :checked)):has([data-decision='silent'] :checked)
+    .silent::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.34em;
+    height: 3px;
+    border-top: 1.2px solid var(--pencil);
+    border-radius: 50%;
+    transform: rotate(-1.5deg);
+  }
+  @media (hover: hover) {
+    .ink-about .mail-intro:has(.declined:hover) + .mail-grid [data-decision='declined'],
+    .ink-about .mail-intro:has(.received:hover) + .mail-grid [data-decision='received'],
+    .ink-about .mail-intro:has(.silent:hover) + .mail-grid [data-decision='silent'] {
+      --lift: -3px;
+      --outline: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-about .mail-intro span::after {
+      animation: underline-answer 0.24s ease-out;
+      transform-origin: left;
+    }
+    @keyframes underline-answer {
+      from {
+        transform: scaleX(0.15) rotate(-1.5deg);
+        opacity: 0;
+      }
+    }
+    .ink-about .mail :is(.address, .clip, .airmail) {
+      transition: opacity 0.1s 0.16s;
+    }
+    .ink-about .letter-pick:has(:checked) .mail :is(.address, .clip, .airmail) {
+      transition-delay: 0s;
+    }
+  }
+  @media (max-width: 510px) {
+    .ink-about .failure-letters:not(:has(.mail-switch :checked)) {
+      --columns: 9;
+      --letter-height: 39px;
+    }
+    .ink-about .failure-letters {
+      margin-block: 38px 24px;
+    }
+  }
+}
+@media print {
+  .ink-about .mail-switch,
+  .ink-about .letter-pick {
+    display: none !important;
+  }
+  .ink-about .failure-letters .mail-grid {
+    display: block !important;
+  }
+  .ink-about .failure-letters .mail-grid .mail-entry .letter-body {
+    display: block !important;
+    break-inside: avoid;
+    min-height: 0;
+  }
+}
