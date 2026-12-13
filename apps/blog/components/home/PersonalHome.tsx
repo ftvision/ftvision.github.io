@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { education, workExperience } from '@/components/about/aboutData';
 import { SITE_AUTHOR } from '@/lib/constants';
-import type { EssayMeta, SeriesMeta } from '@/types/content';
+import type { EssayMeta, PeriodicMeta, SeriesMeta } from '@/types/content';
 import { HomeScene } from './HomeScene';
 import './home.css';
 
@@ -16,7 +16,11 @@ const essayDate = new Intl.DateTimeFormat('en-US', {
 // without rewriting hydrated text nodes. Spaces stay ordinary wrap points.
 function PaperLink({ href, children, label }: { href: string; children: string; label?: string }) {
   return (
-    <a href={href} aria-label={label ?? children}>
+    <a
+      href={href}
+      hrefLang={href.startsWith('/zh/') ? 'zh' : undefined}
+      aria-label={label ?? children}
+    >
       {children.split(' ').map((word, i) => (
         <Fragment key={i}>
           {i > 0 && ' '}
@@ -33,38 +37,74 @@ function PaperLink({ href, children, label }: { href: string; children: string; 
   );
 }
 
+// These are topic captions for the two original Chinese issues. New issues
+// can use their own titles without requiring another homepage edit.
+const issueCaptions = new Map([
+  ['digest-017', '017 · Clang & text editors'],
+  ['digest-016', '016 · DALL·E & Rust'],
+]);
+
+const lists = {
+  essays: { id: 'latest', title: 'Latest writing', path: '/essays/' },
+  series: { id: 'series', title: 'Series', path: '/series/' },
+  digest: { id: 'digest', title: 'Digest', path: '/zh/periodics/' },
+};
+
 function ReadingList({
   section,
   items,
 }: {
-  section: 'essays' | 'series';
-  items: Pick<EssayMeta | SeriesMeta, 'slug' | 'title' | 'date'>[];
+  section: keyof typeof lists;
+  items: Pick<EssayMeta | SeriesMeta | PeriodicMeta, 'slug' | 'title' | 'date'>[];
 }) {
-  const writing = section === 'essays';
-  const id = writing ? 'latest' : 'series';
+  const { id, title, path } = lists[section];
+  const digest = section === 'digest';
   return (
-    <section className="reading" aria-labelledby={id}>
+    <section className="reading" aria-labelledby={id} hidden={digest}>
       <h2 id={id}>
-        <PaperLink href={`/${section}/`}>{writing ? 'Latest writing' : 'Series'}</PaperLink>
+        <PaperLink href={path} label={digest ? 'Digest (Chinese)' : title}>
+          {title}
+        </PaperLink>
       </h2>
       <ul role="list">
         {items.map(({ slug, title, date }) => {
           const published = new Date(date);
           const year = String(published.getUTCFullYear());
+          const caption = digest ? issueCaptions.get(slug) : undefined;
+          const label = caption ? 'Digest ' + caption : title;
+          const when = section === 'series' ? year : essayDate.format(published);
           return (
             <li key={slug}>
-              <PaperLink href={`/${section}/${slug}/`}>{title}</PaperLink>
+              <PaperLink href={path + slug + '/'} label={digest ? label + ' (Chinese)' : label}>
+                {caption ?? title}
+              </PaperLink>
               <time
                 className="years"
-                dateTime={writing ? published.toISOString().slice(0, 10) : year}
+                dateTime={section === 'series' ? year : published.toISOString().slice(0, 10)}
               >
-                {writing ? essayDate.format(published) : year}
+                {when}
               </time>
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+function ReadingDrum({ series, digests }: { series: SeriesMeta[]; digests: PeriodicMeta[] }) {
+  const front = <ReadingList section="series" items={series} />;
+  if (!digests.length) return front;
+  return (
+    <div className="reading-drum">
+      {front}
+      <ReadingList section="digest" items={digests} />
+      <button type="button" className="drum-toggle" aria-label="Show Digest" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2.5 6.2V4c0-.85.65-1.4 1.5-1.4h8c.85 0 1.5.55 1.5 1.4v2.2M2 8h12M2.5 9.8V12c0 .85.65 1.4 1.5 1.4h8c.85 0 1.5-.55 1.5-1.4V9.8" />
+        </svg>
+      </button>
+    </div>
   );
 }
 
@@ -105,7 +145,15 @@ function RecordRow({
 const intro =
   'I trained as a cognitive psychologist. Now I build AI agents and developer tools. I write about how people and machines think.';
 
-export function PersonalHome({ essays, series }: { essays: EssayMeta[]; series: SeriesMeta[] }) {
+export function PersonalHome({
+  essays,
+  series,
+  digests,
+}: {
+  essays: EssayMeta[];
+  series: SeriesMeta[];
+  digests: PeriodicMeta[];
+}) {
   return (
     <HomeScene name={SITE_AUTHOR.name}>
       <div className="profile">
@@ -125,7 +173,7 @@ export function PersonalHome({ essays, series }: { essays: EssayMeta[]; series: 
           </p>
         </section>
         <ReadingList section="essays" items={essays} />
-        <ReadingList section="series" items={series} />
+        <ReadingDrum series={series} digests={digests} />
         <section aria-labelledby="work">
           <h2 id="work">
             <span className="unit">Work</span>

@@ -1404,3 +1404,17 @@ publication studies keep their existing typography.
   leave the resting cat over the name. In reduced motion the cat now follows
   the right end of the header rule. The menu outlines are set directly on
   the SVG path so the reused illustrations retain their ink strokes.
+
+## English homepage reading lists — 2026-12-12
+
+The Series and Digest lists share one position on white paper. The normal-speed
+drum replaces the animation study controls. Mochi taps the section label on
+entry when it is in view. The narrow layout keeps the label above the list.
+
+- Compared the static export with both faces of the selected prototype at
+  24 widths from 320px to 1440px. Header, visible section, row and date
+  rectangles matched to the nearest pixel. No horizontal overflow appeared.
+- Checked the paw contact and the 890ms roll in Chrome at 390px and 1440px.
+  Hovering over the heading paused automatic changes. With reduced motion the
+  toggle switched lists immediately and retained keyboard focus. With scripts
+  disabled the Series links remained available.

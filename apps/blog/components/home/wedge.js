@@ -1,9 +1,10 @@
 import { createMochi } from './mochi-art';
+import { mountReadingDrum } from './reading-drum';
 import { startMotion } from './mochi-motion';
 import { clamp, onArc } from './geometry';
 
 /** Bind the optional enhancements to one mounted homepage. */
-export function mountHome(page) {
+export function mountHome(page, visit) {
   if (typeof ResizeObserver === 'undefined' || typeof CanvasRenderingContext2D === 'undefined')
     return;
   const header = page.querySelector('header');
@@ -43,6 +44,7 @@ export function mountHome(page) {
     listen,
     signal,
     art: createMochi(ctx, icon),
+    ...(visit ?? mountReadingDrum(page, listen, signal)),
   });
   page.dataset.ready = '';
 

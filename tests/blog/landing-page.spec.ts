@@ -39,12 +39,38 @@ test.describe('Server-rendered homepages', () => {
   });
 });
 
+test('Mochi taps Series to reveal the linked Digest issues', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Series' })).toBeVisible();
+  // Catch the short contact pose before the fallback timer can turn the list.
+  await page.waitForFunction(() => document.querySelector('.cat[data-action="paw"]'), null, {
+    timeout: 10_000,
+  });
+  const digest = page.getByRole('region', { name: 'Digest (Chinese)' });
+  await expect(digest).toBeVisible({ timeout: 2_000 });
+  await expect(page.locator('.reading-drum')).toHaveClass(/rolling/);
+  await expect(page.locator('.reading-drum')).not.toHaveClass(/rolling/);
+  await expect(digest.locator('h2 a')).toHaveAttribute('href', '/zh/periodics/');
+  const issues = digest.locator('li a');
+  const seriesCount = await page.locator('[aria-labelledby="series"] li a').count();
+  await expect(issues).toHaveCount(seriesCount);
+  const paths = await issues.evaluateAll((links: HTMLAnchorElement[]) =>
+    links.map((a) => a.pathname),
+  );
+  expect(new Set(paths).size).toBe(seriesCount);
+  for (const path of paths) expect(path).toMatch(/^\/zh\/periodics\/digest-[^/]+\/$/);
+  await issues.first().click();
+  await expect(page).toHaveURL(paths[0]);
+  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toContainText('Digest');
+});
+
 test('the illustrated menu reaches an inner page and returns home', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   const cat = page.getByRole('button', { name: 'Open navigation' });
-  await expect(cat).toHaveAttribute('data-action', 'hunt');
+  await expect(cat).toBeVisible();
   await page.mouse.move(80, 200);
   await page.mouse.down();
   await expect(cat).toHaveAttribute('aria-expanded', 'true');
@@ -64,6 +90,17 @@ test('the illustrated menu reaches an inner page and returns home', async ({ pag
 test.describe('Mochi navigation', () => {
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+  });
+
+  test('reduced motion keeps both lists available from the keyboard', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Show Digest' }).press('Enter');
+    await expect(page.getByRole('region', { name: 'Digest (Chinese)' })).toBeVisible();
+    const back = page.getByRole('button', { name: 'Show Series' });
+    await expect(back).toBeFocused();
+    await back.press('Space');
+    await expect(page.getByRole('region', { name: 'Series' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Show Digest' })).toBeFocused();
   });
 
   test('a long press opens the menu and keyboard dismissal restores focus', async ({ page }) => {
