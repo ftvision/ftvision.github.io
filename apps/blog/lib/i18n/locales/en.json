@@ -6,7 +6,6 @@
   "nav.home": "Home",
 
   "site.name": "Algo Mind",
-  "site.tagline": "Thoughts on technology, AI, product, and career",
 
   "type.guide": "Guide",
   "type.deep-dive": "Deep Dive",
@@ -70,11 +69,7 @@
   "home.work": "Work",
   "home.education": "Education",
   "home.elsewhere": "Elsewhere",
-  "home.recentEssays": "Recent Essays",
-  "home.viewAll": "View all essays",
-  "home.browseAll": "Browse All Essays",
 
-  "about.title": "About",
   "about.research.timeline": "Research milestones",
   "about.research.perception": "Perceptual learning",
   "about.research.perception.detail": "At Peking University, I studied whether practice on one visual task improves performance on another.",
@@ -87,10 +82,7 @@
   "about.research.spatial": "Spatial representation",
   "about.research.spatial.detail": "For my PhD at Johns Hopkins, I studied how we represent the locations of objects in space.",
   "about.research.phd": "PhD",
-  "about.readEssays": "Read My Essays",
 
-  "essays.matchingFilters": "matching filters",
-  "essays.emptyFiltered": "No essays match the selected filters. Try adjusting your filters.",
   "essays.read": "Read \"{title}\"",
   "essays.listLabel": "Essays",
 
