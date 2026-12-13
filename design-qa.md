@@ -1418,3 +1418,31 @@ entry when it is in view. The narrow layout keeps the label above the list.
   Hovering over the heading paused automatic changes. With reduced motion the
   toggle switched lists immediately and retained keyboard focus. With scripts
   disabled the Series links remained available.
+
+## Bilingual essays — 2026-12-12
+
+The archive and reader use the same white paper as the profile. English text
+uses Source Serif 4 at 14.5px with 1.99 leading. Chinese uses Songti at 14px
+with 28px lines, 1.5px tracking and a 22px paragraph gap. Press A to try other
+faces and sizes. The preferences are separate for each language and face.
+
+- Checked both archive pages and all 22 published editions at 320, 390 and
+  1440px in Chrome. Each page had one main title, no horizontal overflow,
+  no duplicate IDs and no broken chapter or reference anchors.
+- Followed the title from the archive to the reader and back, including after
+  visiting About. Checked both languages of the three-depth essay and the
+  embedded video controls. The embed check covers the poster, player URL and
+  close action. It does not check streaming.
+- A late scroll event after choosing a chapter could close a newly opened
+  menu. The menu now compares the current scroll position with the position
+  when it opened. In narrow Chinese paragraphs the note marker stays with
+  the preceding text. Static pages retain the full text without JavaScript.
+
+## Homepage work history — 2026-12-12
+
+OpenAI appears first. Fundamental Research Labs ends in 2026, and Citadel
+and Google remain visible. Checked the four rows at 25 widths from 320px to
+1440px, including 559, 560 and 561px. The existing stacked and inline layouts
+kept the dates clear of the text, with no horizontal overflow. Checked both
+About pages and the Storybook experience list. The new role has no disclosure
+until there are details to show.

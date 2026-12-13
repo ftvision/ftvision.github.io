@@ -17,6 +17,7 @@ describe('sitemap canonical URLs', () => {
       if (!languages) continue;
 
       for (const alternate of Object.values(languages)) {
+        if (!alternate) throw new Error(`Missing alternate URL for ${entry.url}`);
         const alternateUrl = new URL(alternate);
         expect(alternateUrl.origin).toBe('https://feitong.phd');
         expect(alternateUrl.pathname.endsWith('/')).toBe(true);

@@ -300,32 +300,45 @@ function AboutPrototype() {
           <h2 id="experience">Experience</h2>
         </header>
         <div className="press-about__record-list">
-          {workExperience.en.map((entry) => (
-            <details
-              className="press-about__record-disclosure"
-              key={`${entry.dateRange}-${entry.organization}`}
-            >
-              <summary>
+          {workExperience.en.map((entry) => {
+            const key = `${entry.dateRange}-${entry.organization}`;
+            const role = (
+              <>
                 <time>{entry.dateRange}</time>
                 <div className="press-about__record-role">
                   <h3>{entry.title}</h3>
                   <p>
-                    {entry.organization} · {entry.location}
+                    {entry.organization}
+                    {entry.location && ` · ${entry.location}`}
                   </p>
                 </div>
-                <span className="press-about__visually-hidden">
-                  Show details for {entry.title}
-                </span>
-              </summary>
-              <div className="press-about__record-details">
-                <ul>
-                  {entry.description.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </details>
-          ))}
+              </>
+            );
+            if (!entry.description.length) {
+              return (
+                <article className="press-about__record-entry" key={key}>
+                  {role}
+                </article>
+              );
+            }
+            return (
+              <details className="press-about__record-disclosure" key={key}>
+                <summary>
+                  {role}
+                  <span className="press-about__visually-hidden">
+                    Show details for {entry.title}
+                  </span>
+                </summary>
+                <div className="press-about__record-details">
+                  <ul>
+                    {entry.description.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            );
+          })}
         </div>
       </section>
 

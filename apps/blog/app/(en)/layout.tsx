@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import '@blog/tokens/css';
 import '../globals.css';
 import { ThemeProvider } from '@/components/layout';
-import { SiteFrame } from './SiteFrame';
+import { SiteFrame } from '@/components/layout/SiteFrame';
 import { LanguageProvider } from '@/lib/i18n';
 import { SITE_AUTHOR, SITE_URL } from '@/lib/constants';
 import { JsonLd } from '@/components/seo';

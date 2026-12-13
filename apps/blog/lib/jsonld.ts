@@ -7,7 +7,7 @@
  * so future fields can be added without rewriting consumers.
  */
 
-import { SITE_URL, SITE_AUTHOR, canonicalUrl } from './constants';
+import { CURRENT_ROLE, SITE_URL, SITE_AUTHOR, canonicalUrl } from './constants';
 import type { EssayMeta, PeriodicMeta, SeriesMeta, Language } from '@/types/content';
 
 type Locale = Language;
@@ -34,11 +34,11 @@ export function personSchema() {
     '@id': PERSON_ID,
     name: SITE_AUTHOR.name,
     url: SITE_AUTHOR.url,
-    jobTitle: 'Founding Engineer',
+    jobTitle: CURRENT_ROLE.title,
     worksFor: {
       '@type': 'Organization',
-      name: 'Fundamental Research Labs',
-      url: 'https://fairies.ai/',
+      name: CURRENT_ROLE.organization,
+      url: 'https://openai.com/',
     },
     alumniOf: [
       { '@type': 'CollegeOrUniversity', name: 'Johns Hopkins University' },

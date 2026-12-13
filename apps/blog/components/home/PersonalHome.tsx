@@ -119,12 +119,13 @@ function RecordRow({
   entry,
   degree = false,
 }: {
-  entry: (typeof education.en)[number];
+  entry: Pick<(typeof education.en)[number], 'title' | 'organization' | 'dateRange'>;
   degree?: boolean;
 }) {
   const [start, end] = entry.dateRange.split(' - ');
   const year = (date: string) => {
     if (date === 'present') return 'Present';
+    if (!date.includes('/')) return <time dateTime={date}>{date}</time>;
     const [month, y] = date.split('/');
     return <time dateTime={`${y}-${month}`}>{y}</time>;
   };
@@ -179,7 +180,7 @@ export function PersonalHome({
             <span className="unit">Work</span>
           </h2>
           <ul role="list">
-            {workExperience.en.slice(0, 3).map((entry) => (
+            {workExperience.en.slice(0, 4).map((entry) => (
               <RecordRow key={entry.organization} entry={entry} />
             ))}
           </ul>
