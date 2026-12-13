@@ -61,19 +61,6 @@ const Byline = React.forwardRef<HTMLDivElement, BylineProps>(
       });
     }, [date]);
 
-    // Format author names
-    const formatAuthors = () => {
-      if (authorList.length === 1) {
-        return authorList[0].name;
-      }
-      if (authorList.length === 2) {
-        return `${authorList[0].name} and ${authorList[1].name}`;
-      }
-      const lastAuthor = authorList[authorList.length - 1];
-      const otherAuthors = authorList.slice(0, -1);
-      return `${otherAuthors.map((a) => a.name).join(', ')}, and ${lastAuthor.name}`;
-    };
-
     if (layout === 'stacked') {
       return (
         <div

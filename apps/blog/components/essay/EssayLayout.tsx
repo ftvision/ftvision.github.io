@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-import { TableOfContents, type TocItem as SharedTocItem } from '@blog/ui';
+import { TableOfContents } from '@blog/ui';
 import { NoteProvider } from '../content/NoteContext';
 import { ReferenceProvider } from '../content/ReferenceContext';
 

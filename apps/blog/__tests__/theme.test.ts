@@ -1,7 +1,5 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
 import {
-  type ThemeMode,
-  type ThemeName,
   THEME_MODE_KEY,
   THEME_NAME_KEY,
   DEFAULT_THEME_MODE,

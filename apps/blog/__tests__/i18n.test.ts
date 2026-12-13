@@ -13,7 +13,6 @@ import {
   SUPPORTED_LANGUAGES,
   LANGUAGE_NAMES,
   LANGUAGE_CODES,
-  type Language,
 } from '@/lib/i18n/language';
 import {
   translate,

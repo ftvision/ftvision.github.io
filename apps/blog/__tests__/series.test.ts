@@ -10,7 +10,6 @@ import {
   getSeriesSlugsByLanguage,
   getSeriesGroupedByCategory,
 } from '@/lib/series';
-import type { SeriesMeta } from '@/types/content';
 
 // Mock the fs module
 vi.mock('fs', async (importOriginal) => {

@@ -81,7 +81,6 @@ const BrushDivider = React.forwardRef<HTMLDivElement, BrushDividerProps>(
 
     const renderPath = () => {
       const strokeWidth = 2;
-      const height = variant === 'dot' ? 8 : 4;
 
       switch (variant) {
         case 'wave':
