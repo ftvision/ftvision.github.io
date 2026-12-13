@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import { InkIcon } from '@/components/essay/ink/InkIcon';
+import { localizePathname, type Language } from '@/lib/i18n/language';
 import { mountHome } from './wedge';
 
 function WedgeItem({
@@ -28,7 +30,8 @@ function WedgeItem({
   );
 }
 
-function WedgeMenu() {
+function WedgeMenu({ language }: { language: Language }) {
+  const zh = language === 'zh';
   return (
     <>
       <div className="meter" aria-hidden="true">
@@ -53,7 +56,7 @@ function WedgeMenu() {
           />
         </svg>
       </div>
-      <nav id="navigation" aria-label="Main" data-layout="wedge">
+      <nav id="navigation" aria-label={zh ? '主导航' : 'Main'} data-layout="wedge">
         <svg width="0" height="0" className="definitions" aria-hidden="true">
           <defs>
             {/* Every leaf shares a slightly uneven curve, with a soft inside corner. */}
@@ -75,7 +78,7 @@ function WedgeMenu() {
             </g>
           </defs>
         </svg>
-        <WedgeItem href="/essays/" label="Essays">
+        <WedgeItem href={localizePathname('/essays/', language)} label={zh ? '文章' : 'Essays'}>
           <svg className="drawing essay" viewBox="0 0 34 28" aria-hidden="true">
             <g transform="rotate(-9 14.5 14)">
               <path
@@ -102,7 +105,7 @@ function WedgeMenu() {
             </g>
           </svg>
         </WedgeItem>
-        <WedgeItem href="/series/" label="Series">
+        <WedgeItem href={localizePathname('/series/', language)} label={zh ? '系列' : 'Series'}>
           <svg className="drawing books" viewBox="0 0 34 28" aria-hidden="true">
             <path
               fill="#f0bb79"
@@ -138,10 +141,10 @@ function WedgeMenu() {
             </g>
           </svg>
         </WedgeItem>
-        <WedgeItem href="/about/" label="About">
+        <WedgeItem href={localizePathname('/about/', language)} label={zh ? '关于' : 'About'}>
           <canvas className="drawing portrait" width="136" height="112" aria-hidden="true"></canvas>
         </WedgeItem>
-        <button type="button" aria-label="Close navigation" className="close">
+        <button type="button" aria-label={zh ? '关闭导航' : 'Close navigation'} className="close">
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
             <path
               className="hub"
@@ -158,18 +161,36 @@ function WedgeMenu() {
   );
 }
 
-export function HomeScene({ name, children }: { name: string; children: ReactNode }) {
+export function HomeScene({
+  language,
+  name,
+  children,
+}: {
+  language: Language;
+  name: string;
+  children: ReactNode;
+}) {
+  const zh = language === 'zh';
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (root.current) return mountHome(root.current);
-  }, []);
+  }, [language]);
 
   return (
-    <div ref={root} className="personal-home" lang="en">
+    <div ref={root} className="personal-home" lang={zh ? 'zh-Hans' : 'en'}>
       <header>
         <h1>
           <span>{name}</span>
         </h1>
+        <a
+          className="home-language"
+          href={zh ? '/' : '/zh/'}
+          hrefLang={zh ? 'en' : 'zh'}
+          lang={zh ? 'en' : 'zh-Hans'}
+          aria-label={zh ? 'Switch to English' : '切换到中文'}
+        >
+          <InkIcon name="translate" />
+        </a>
       </header>
       <div className="pet-layer">
         <span className="period" aria-hidden="true"></span>
@@ -177,14 +198,14 @@ export function HomeScene({ name, children }: { name: string; children: ReactNod
           type="button"
           className="cat"
           data-cat="mochi"
-          aria-label="Open navigation"
+          aria-label={zh ? '打开导航' : 'Open navigation'}
           aria-describedby="mochi-name"
           aria-controls="navigation"
           aria-expanded="false"
         >
           <canvas id="mochi" width="504" height="300" aria-hidden="true"></canvas>
           <span className="hint" aria-hidden="true">
-            Press and hold
+            {zh ? '长按' : 'Press and hold'}
           </span>
           <span id="mochi-name" className="name" lang="zh-Hans">
             麻球
@@ -193,7 +214,7 @@ export function HomeScene({ name, children }: { name: string; children: ReactNod
       </div>
 
       {children}
-      <WedgeMenu />
+      <WedgeMenu language={language} />
     </div>
   );
 }

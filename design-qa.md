@@ -1446,3 +1446,25 @@ and Google remain visible. Checked the four rows at 25 widths from 320px to
 kept the dates clear of the text, with no horizontal overflow. Checked both
 About pages and the Storybook experience list. The new role has no disclosure
 until there are details to show.
+
+## Bilingual homepage and Mochi’s opening chase — 2026-12-12
+
+This supersedes the separate Chinese landing page and the direct start at
+Series. Both homepages use the same profile, local writing and résumé data,
+paired reading lists and a language icon beside the author’s name.
+
+- Checked the static export in Chrome at 26 widths from 320px to 1440px,
+  including 354–356px, 379–380px, 558–561px and 619–621px. On both faces
+  of the drum, the 14.75px type, 1.66 intro leading and 44px and 10px gaps
+  held. No horizontal overflow or title/date overlaps appeared. The 21
+  distinct destinations across both pages returned HTTP 200 locally.
+- Traced the period from About to the header rule, the space above the latest
+  writing, then the Series heading. The list turned at paw contact at about
+  12s on the 390px screen and 13s on the 1440px screen. The period returned
+  to About, then led Mochi to the newest essay. At 667 × 375 the drum was
+  below the fold and the chase stayed on screen.
+- Checked stale language preferences on both routes, keyboard and touch
+  navigation, interruption by long press and both pages without scripts.
+  In reduced motion the cat rests and the lists switch on request. Disabling
+  visibility transitions on the menu and links fixed first-open keyboard
+  focus when the global reduced-motion style was in effect.

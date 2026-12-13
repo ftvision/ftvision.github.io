@@ -1,10 +1,9 @@
 'use client';
 
 import * as React from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   type Language,
-  getStoredLanguage,
   setStoredLanguage,
   applyLanguage,
   getLanguageFromPath,
@@ -58,7 +57,6 @@ export function LanguageProvider({
   initialLanguage,
 }: LanguageProviderProps) {
   const pathname = usePathname();
-  const router = useRouter();
 
   // Get language from URL path - this is the source of truth for content
   const pathLanguage = getLanguageFromPath(pathname);
@@ -67,23 +65,6 @@ export function LanguageProvider({
   const [language, setLanguageState] = React.useState<Language>(
     initialLanguage ?? pathLanguage
   );
-  const [_mounted, setMounted] = React.useState(false);
-
-  // On mount, check if stored preference differs from URL and redirect if needed
-  React.useEffect(() => {
-    setMounted(true);
-    const storedLanguage = getStoredLanguage();
-
-    // If user has a stored preference that differs from current URL, redirect
-    if (storedLanguage && storedLanguage !== pathLanguage) {
-      const newPath = localizePathname(pathname, storedLanguage);
-      router.replace(newPath);
-    } else {
-      // Otherwise, sync state with path language
-      setLanguageState(pathLanguage);
-      applyLanguage(pathLanguage);
-    }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keep language in sync with URL path changes
   React.useEffect(() => {

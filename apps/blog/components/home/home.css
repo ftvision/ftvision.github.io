@@ -1,4 +1,4 @@
-/* Keep the profile's paper and scale local to the English homepage. */
+/* Keep the profile's paper and scale local to both homepages. */
 .personal-home {
   --ease: cubic-bezier(0.2, 0.76, 0.28, 1);
   position: fixed;
@@ -51,10 +51,34 @@
   pointer-events: none;
 }
 .personal-home header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
   position: relative;
   margin-inline: auto;
   width: var(--measure);
   border-bottom: 1px solid var(--hairline);
+}
+.personal-home .home-language {
+  position: relative;
+  color: var(--muted);
+}
+.personal-home .home-language::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.personal-home .home-language:is(:hover, :focus-visible) {
+  color: var(--heading);
+}
+.personal-home .home-language svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .personal-home h1 {
   margin: 0;
@@ -258,6 +282,9 @@
   }
 }
 @media (min-width: 560px) {
+  .personal-home:lang(zh) .detail::before {
+    content: '，';
+  }
   .personal-home .profile .detail {
     text-wrap: pretty;
   }
@@ -703,6 +730,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* A global 0.01ms visibility transition would defer keyboard focus. */
+  .personal-home nav,
+  .personal-home nav .item {
+    transition-property: none;
+  }
   .personal-home.holding .arc {
     animation: mochi-trace var(--fill-time) steps(8) forwards;
     animation-duration: var(--fill-time) !important;
@@ -733,6 +765,9 @@
   color: var(--muted);
   opacity: 0.6;
   transition: opacity 0.18s;
+}
+.personal-home .drum-toggle:focus-visible {
+  outline-offset: -4px;
 }
 .personal-home .drum-toggle svg {
   width: 13px;

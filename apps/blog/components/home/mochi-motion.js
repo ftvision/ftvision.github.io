@@ -40,6 +40,7 @@ export function startMotion({
     openingBase,
     leaping = false,
     hunting = false,
+    flight,
     anchor,
     mouse,
     lookX = 0,
@@ -130,12 +131,38 @@ export function startMotion({
       'translate3d(' + (x - 1.5) + 'px,' + (y - page.scrollTop - 1.5) + 'px,0)';
   }
   function parkDot() {
+    flight = null;
     if (anchor) showDot(anchor.x, anchor.y, true);
+  }
+  // One paper-space trajectory, sampled on the cat's own animation clock.
+  // The dot lands a little ahead of the paw, skips once and waits there.
+  function toss(from, to, ms) {
+    flight = { from, to, ms, returning: to === anchor, start: performance.now() };
+  }
+  function followDot(pt, m) {
+    const { from, to, start, ms, returning } = flight;
+    const t = clamp((performance.now() - start) / ms, 0, 1);
+    const q = Math.min(t / 0.8, 1);
+    const lift = Math.min(62, len(from, to) * 0.23, from.y - page.scrollTop - 4);
+    const x = lerp(from.x, to.x, t + 0.13 * arc(t));
+    const y = lerp(from.y, to.y, q * q) - lift * 4 * q * (1 - q) - 5 * arc((t - 0.8) / 0.2);
+    if (t === 1 && returning) parkDot();
+    else showDot(x, y, false, true);
+    const dx = (x - pt.x) * pt.d - m.hx * U;
+    const dy = y - pt.y - m.hy * U;
+    const distance = Math.max(10, Math.hypot(dx, dy));
+    const attention = ramp(t, 0, 0.26) * (returning ? 1 - ramp(t, 0.55, 1) : 1);
+    return {
+      ...m,
+      gx: lerp(m.gx, dx / distance, attention),
+      gy: lerp(m.gy, dy / distance, attention),
+      tilt: m.tilt + (dy / distance) * 5 * attention,
+    };
   }
   function alignDot() {
     const rect = paperBox(about);
     anchor = { x: rect.right + 1.65, y: rect.bottom - rect.height * 0.29 };
-    if (!hunting) parkDot();
+    if (!hunting && !flight) parkDot();
   }
   function moveLayer() {
     const y = here.y - page.scrollTop;
@@ -165,12 +192,14 @@ export function startMotion({
       ];
       m = { ...m, hy: Math.max(-136, m.hy), tail: hook.map((v, i) => lerp(v, m.tail[i], m.loaf)) };
     }
+    if (flight) m = followDot(pt, m);
     here = pt;
     model = m;
     moveLayer();
     art.paint(m, pt.d);
   }
   function resetLook() {
+    if (flight) pauseHere();
     if (!hunting) parkDot();
     if (here) moveLayer();
   }
@@ -217,7 +246,7 @@ export function startMotion({
     openingBase = startPoint();
     inks = [
       ...page.querySelectorAll(
-        'h1 span,.profile .word,.profile .unit,.profile .detail,.profile .years',
+        'h1 span,header a,.profile .word,.profile .unit,.profile .detail,.profile .years',
       ),
     ]
       .filter((el) => !el.closest('[hidden]'))
@@ -365,49 +394,57 @@ export function startMotion({
     if (document.hidden) pendingOpening = true;
     if (reduced.matches || document.hidden || !menu.inert || gesture.press) return;
     pendingOpening = false;
-    const firstWord = firstVisit?.querySelector('.word');
-    if (firstWord && paperBox(firstWord).top < page.scrollTop + page.clientHeight)
-      return visitFirst(firstWord);
     const token = interrupt();
     geometry();
     hunting = true;
-    const last = about.querySelector('.letter:last-child');
-    let beat = 0;
+    const last = about.querySelector('.word:last-child .letter:last-child');
+    // Play the original wake, stalk and pounce even when Series is visible.
+    // As she lifts her paw the same dot can escape down the page.
+    const release = 8.87;
+    let lifted = false;
+    let caught;
     if (
-      !(await animate(token, 'hunt', art.duration * 1000, (u) => {
+      !(await animate(token, 'hunt', release * 820, (u) => {
         const base = openingBase;
-        const t = u * art.duration,
+        const t = u * release,
           m = art.state(t),
           ref = (m.bx + m.hx) * 0.5;
         const x = base.x + base.d * (ref - 306 - 44 * ramp(t, 6.22, 6.74)) * U;
         draw(pos(x, base.y, base.d), relative(m, ref));
         // The real About period leaves its baseline and drops onto the paper.
-        if (t < 0.78 || t >= 9.85) parkDot();
+        if (t < 0.78) parkDot();
         else {
           const [dx, dy] = art.dot(t);
-          const toPaper = ramp(t, 0.78, 1.68) * (1 - ramp(t, 9.01, 9.61));
+          const toPaper = ramp(t, 0.78, 1.68);
           const px = base.x + base.d * (dx - 306) * U;
           const py = base.y + dy * U;
           const h = Math.min(63, Math.abs(base.y - anchor.y) * 0.45 + 17);
-          const lift = h * arc(toPaper) + (t > 9.61 ? 3 * arc((t - 9.61) / 0.24) : 0);
-          showDot(lerp(anchor.x, px, toPaper), lerp(anchor.y, py, toPaper) - lift, false, t > 8.25);
+          const lift = h * arc(toPaper);
+          caught = { x: lerp(anchor.x, px, toPaper), y: lerp(anchor.y, py, toPaper) - lift };
+          showDot(caught.x, caught.y, false, t > 8.25);
         }
-        if (!beat && t > 0.74) {
+        if (!lifted && t > 0.74) {
           ripple(last, 1);
-          beat++;
-        }
-        if (beat === 1 && t > 9.55) {
-          ripple(last, -0.6);
-          ripple(last?.previousElementSibling, -0.2);
-          beat++;
+          lifted = true;
         }
       }))
     )
       return;
     hunting = false;
-    parkDot();
-    await watch(token, 2900, 'loaf');
-    if (token === epoch) explore();
+    const firstWord = firstVisit?.querySelector('.word');
+    if (
+      firstWord &&
+      !firstWord.closest('[hidden]') &&
+      paperBox(firstWord).top > page.scrollTop + 54 &&
+      paperBox(firstVisit.closest('section')).bottom <= page.scrollTop + page.clientHeight
+    ) {
+      return visitFirst(token, firstWord, caught);
+    }
+    // On short screens keep the chase in view, without scrolling the reader.
+    toss(caught, anchor, 720);
+    if (!(await shift(token, 'settle', loaf, 880))) return;
+    ripple(last, -0.6);
+    if (await watch(token, 2900, 'loaf')) explore();
   }
   function aim(m, pt, now, strength = 1) {
     const press = gesture.press;
@@ -653,6 +690,7 @@ export function startMotion({
           m.top -= 9 * r;
           if (t > (direct ? 0.485 : 0.45) && !touched) {
             touched = true;
+            if (flight && !flight.returning) toss(flight.to, anchor, 660);
             if (!onPaw?.(link)) bat(link, word, index);
           }
           draw(here, m);
@@ -662,19 +700,34 @@ export function startMotion({
     }
     return shift(token, 'rise', stand, 490);
   }
-  // Optional opening beat for an interactive link. Use the same ground,
-  // walk cycle, contact pose and interruptible timeline as free exploration.
-  async function visitFirst(anchorWord) {
-    const token = interrupt();
-    approachEpoch = token;
+  function aboveLetter(word, index) {
+    const letter = paperBox(word.children[index]);
+    return { x: letter.left + letter.width / 2, y: letter.top + 1 };
+  }
+  async function visitFirst(token, anchorWord, caught) {
     const word = { ...paperBox(anchorWord), el: anchorWord };
     const index = Math.floor(anchorWord.childElementCount / 2);
-    const x = word.left + ((index + 0.5) * word.width) / anchorWord.childElementCount;
-    const pt = pos(clamp(x + 26 * SIZE, 51, page.clientWidth - 51), word.top - 1.8, -1);
-    draw(pos(Math.min(page.clientWidth - 51, pt.x + 62), pt.y, -1), loaf);
-    if (!(await watch(token, 1560, 'loaf'))) return;
-    if (!(await shift(token, 'rise', stand, 550))) return;
-    if (!(await travel(token, pt, 67))) return;
+    const mark = aboveLetter(anchorWord, index);
+    const pt = pos(clamp(mark.x + 26 * SIZE, 51, page.clientWidth - 51), word.top - 1.8, -1);
+    // Break a long descent at the white space just above Latest writing.
+    // Both hops start at the previous landing, never at a new spawn point.
+    const ledge = pos(
+      lerp(here.x, pt.x, 0.52),
+      paperBox(profile.querySelector('#latest')).top - 2,
+      -1,
+    );
+    if (len(here, pt) > 280 && clearSpace(ledge, true)) {
+      const stop = { x: ledge.x - 24, y: ledge.y - 1 };
+      toss(caught, stop, 900);
+      if (!(await shift(token, 'track', stand, 250))) return;
+      if (!(await travel(token, ledge, 132))) return;
+      caught = stop;
+    }
+    if (anchorWord.closest('[hidden]')) return pauseHere();
+    approachEpoch = token;
+    toss(caught, mark, 880);
+    if (!(await shift(token, 'track', stand, 240))) return;
+    if (!(await travel(token, pt, 132))) return;
     if (!(await touchWord(token, { pt, word, link: firstVisit, index }))) return;
     lastLink = firstVisit;
     if (!(await shift(token, 'settle', loaf, 760))) return;
@@ -719,6 +772,10 @@ export function startMotion({
     geometry();
     const token = interrupt();
     const target = visits < 2 || Math.random() < 0.42 ? chooseLink() : null;
+    // One last invitation from About, then leave her free to wander.
+    if (visits === 0 && article && target?.link === article && anchor.y > page.scrollTop + 8) {
+      toss(anchor, aboveLetter(target.word.el, target.index), 1050);
+    }
     if (!(await shift(token, 'rise', stand, 640))) return;
     if (target) {
       ++visits;
@@ -874,6 +931,7 @@ export function startMotion({
   });
   listen(window, 'resize', handleLayout);
   listen(reduced, 'change', updateCatMotion);
+  listen(document, 'visibilitychange', updateCatMotion);
   listen(window, 'pagehide', stopFrame);
   listen(window, 'pageshow', (e) => {
     if (e.persisted) handleLayout();

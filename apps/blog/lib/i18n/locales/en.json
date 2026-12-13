@@ -65,6 +65,10 @@
   "series.results": "{count} series",
   "series.results.singular": "1 series",
 
+  "home.intro": "I trained as a cognitive psychologist. Now I build AI agents and developer tools. I write about how people and machines think.",
+  "home.writing": "Latest writing",
+  "home.work": "Work",
+  "home.education": "Education",
   "home.recentEssays": "Recent Essays",
   "home.viewAll": "View all essays",
   "home.browseAll": "Browse All Essays",
