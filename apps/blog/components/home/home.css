@@ -243,6 +243,9 @@
   letter-spacing: -0.004em;
   color: var(--detail);
 }
+.personal-home .social-links .word + .word {
+  color: var(--muted);
+}
 .personal-home .profile a {
   transition:
     color 0.17s,

@@ -1468,3 +1468,30 @@ paired reading lists and a language icon beside the author’s name.
   In reduced motion the cat rests and the lists switch on request. Disabling
   visibility transitions on the menu and links fixed first-open keyboard
   focus when the global reduced-motion style was in effect.
+
+## About — illustrated failure archive, 2026-12-12
+
+The letter view replaces the three long groups of failed applications in
+the previous preview. Each of 36 records opens independently without JS.
+Six declined offers show the address side, one unanswered application has
+a dashed outline, four submissions have paper clips and eight school
+applications have airmail stripes. Five seals identify a postscript. The
+first pass used arbitrary seals and a translating result. Linking seals to
+real notes and keeping the link position fixed made immediate taps reliable.
+
+Checked the individual and list views at 27 widths from 320 to 1440px in
+each language, including 509, 510 and 511px. Opened all 72 localized letters
+by touch. Checked keyboard navigation, hover groups, the bilingual Cursor
+essay destinations, both About stories, reduced motion and print. The ink
+arrow follows the flap and the emerging paper. No result link movement
+appeared in six samples during the first 540ms. All 29 browser tests passed.
+
+## About — short research bio, 2026-12-13
+
+Replaced the games and individual project descriptions with a single
+bilingual paragraph based on the author's research page at
+`334e31f:_pages/research.md` and the earlier project notes at `d8fc429`.
+Google Scholar remains the publication link. The letters are unchanged.
+
+The static export and all six About browser checks passed, including the
+no-script view. Reviewed the two editions at 320, 390 and 1440px.

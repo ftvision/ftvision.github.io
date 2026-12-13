@@ -1,0 +1,95 @@
+.ink-reader .ink-about > .writing,
+.ink-reader .ink-about .research-history .writing,
+.ink-reader .ink-about .writing.mail-intro {
+  text-wrap: balance;
+}
+.ink-about .phrase {
+  white-space: nowrap;
+}
+.ink-about .research-history {
+  margin-top: 40px;
+  scroll-margin-top: 32px;
+}
+.ink-about .research-history h2 {
+  margin-bottom: 12px;
+  font: 500 var(--display)/1.5 var(--serif);
+  letter-spacing: -0.01em;
+}
+.ink-about .research-history .writing a {
+  white-space: nowrap;
+  letter-spacing: normal;
+  color: var(--secondary-title);
+}
+
+.ink-about .research-trail {
+  --sage: #e2ebe6;
+  --clay: #f5e4d5;
+  margin-top: 26px;
+  text-align: center;
+  font: 400 var(--note-size)/1.35 var(--body);
+  color: var(--secondary-title);
+}
+.ink-about .research-trail svg {
+  width: 100%;
+  height: auto;
+  stroke-width: 1.15;
+  color: #77746c;
+}
+.ink-about .research-topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  margin: 0 10% 6px;
+  text-wrap: balance;
+}
+.ink-about .research-topics span {
+  padding-inline: 4px;
+}
+.ink-about .research-trail ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+}
+/* Align the two end captions with the gate and cap, leaving room for longer names. */
+.ink-about .research-trail li {
+  min-width: 60%;
+  text-wrap: balance;
+}
+.ink-about .research-trail li:first-child {
+  justify-self: start;
+}
+.ink-about .research-trail li:last-child {
+  justify-self: end;
+}
+.ink-about .research-trail .milestone-date {
+  display: block;
+  margin-top: 2px;
+  font: 400 12px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--grey);
+}
+@media (max-width: 599px) {
+  .ink-about .research-topics:lang(en) span {
+    justify-self: center;
+    max-width: 9em;
+  }
+}
+@media (max-width: 500px) {
+  .ink-about .research-trail {
+    font-size: 12px;
+  }
+  .ink-about .research-trail > svg {
+    stroke-width: 1.55;
+  }
+  .ink-about .research-trail li:lang(en) > span:first-child {
+    display: block;
+    width: min-content;
+    margin-inline: auto;
+  }
+  .ink-about .research-trail .milestone-date {
+    font-size: 11px;
+  }
+}

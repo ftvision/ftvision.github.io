@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { education, workExperience } from '@/components/about/aboutData';
+import { education, socialLinks, workExperience, xHandle } from '@/components/about/aboutData';
 import { SITE_AUTHOR } from '@/lib/constants';
 import { getRecentEssays } from '@/lib/essays';
 import { localizePathname, type Language } from '@/lib/i18n/language';
@@ -21,9 +21,12 @@ const dateFormat = (language: Language) =>
 // React owns the words and letters. The cat can measure and nudge them
 // without rewriting hydrated text nodes. Spaces stay ordinary wrap points.
 function PaperLink({ href, children, label }: { href: string; children: string; label?: string }) {
+  const external = href.startsWith('https://');
   return (
     <a
       href={href}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
       hrefLang={href.startsWith('/zh/') ? 'zh' : undefined}
       aria-label={label ?? children}
     >
@@ -138,7 +141,7 @@ function ReadingDrum({
   );
 }
 
-// The homepage uses short titles. Full roles, degrees and dates live in About.
+// Keep job titles and degrees compact on the homepage.
 const shortTitles = new Map([
   ['Software Engineer, Commodity Trading Platform', 'Software Engineer, Commodities'],
   ['软件工程师，大宗商品交易平台', '大宗商品软件工程师'],
@@ -204,7 +207,7 @@ export function PersonalHome({ language }: { language: Language }) {
           <h2 id="about">
             <PaperLink
               href={localizePathname('/about/', language)}
-              label={zh ? '关于杨斐曈，完整简历' : 'About Feitong Yang, full résumé'}
+              label={zh ? '关于杨斐曈' : 'About Feitong Yang'}
             >
               {translate(language, 'nav.about')}
             </PaperLink>
@@ -243,6 +246,19 @@ export function PersonalHome({ language }: { language: Language }) {
               .map((entry) => (
                 <RecordRow language={language} key={entry.title} entry={entry} degree />
               ))}
+          </ul>
+        </section>
+        <section aria-labelledby="elsewhere">
+          <h2 id="elsewhere">
+            <span className="unit">{translate(language, 'home.elsewhere')}</span>
+          </h2>
+          <ul role="list" className="social-links">
+            <li>
+              <PaperLink href={socialLinks.x}>{`X, @${xHandle}`}</PaperLink>
+            </li>
+            <li>
+              <PaperLink href={socialLinks.linkedin}>{`LinkedIn, ${SITE_AUTHOR.name}`}</PaperLink>
+            </li>
           </ul>
         </section>
       </div>

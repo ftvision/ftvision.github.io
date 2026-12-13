@@ -46,7 +46,7 @@ beforeEach(() => {
 });
 
 describe('English homepage without canvas', () => {
-  it('keeps the author and the five sections in reading order', () => {
+  it('keeps the author and the sections in reading order', () => {
     render(<HomePage />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Feitong Yang');
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
@@ -55,6 +55,7 @@ describe('English homepage without canvas', () => {
       'Series',
       'Work',
       'Education',
+      'Elsewhere',
     ]);
     expect(screen.getByRole('link', { name: /About Feitong/ })).toHaveAttribute('href', '/about/');
     const jobs = within(screen.getByRole('region', { name: 'Work' })).getAllByRole('listitem');
@@ -114,7 +115,7 @@ describe('Server-rendered Chinese homepage', () => {
     return { container, home: within(container) };
   }
 
-  it('shows the same five sections and current work history in Chinese', () => {
+  it('shows the same sections and current work history in Chinese', () => {
     const { home } = renderChineseHome();
     expect(home.getByRole('heading', { level: 1 })).toHaveTextContent('杨斐曈');
     expect(home.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
@@ -123,6 +124,7 @@ describe('Server-rendered Chinese homepage', () => {
       '系列',
       '工作',
       '教育',
+      '在别处',
     ]);
     const jobs = within(home.getByRole('region', { name: '工作' })).getAllByRole('listitem');
     expect(jobs[0]).toHaveTextContent('OpenAI');
