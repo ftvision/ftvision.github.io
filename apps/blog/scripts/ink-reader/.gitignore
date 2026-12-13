@@ -1,0 +1,6 @@
+/site/
+/book.json
+/manifest.json
+/type-report.json
+/*.png
+/__pycache__/

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff">
+<title>Essays · Feitong Yang</title>
+<link rel="icon" href="data:,">
+<style>/*FONT*//*STYLE*/</style>
+<link rel="preload" href="/ink/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin><script src="/ink/turn.js" blocking="render"></script>
+</head>
+<body>
+<div class="page">
+  <aside id="rail">
+      <button id="more" aria-expanded="false" aria-controls="options" aria-label="Reading menu">
+        <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M3.5 9h.1"/><path d="M11 9h.1"/><path d="M18.5 9h.1"/></svg>
+      </button>
+    <div id="options" hidden>
+      <nav id="depth" hidden></nav>
+      <div id="contents" hidden>
+        <button id="back" hidden></button>
+        <nav></nav>
+      </div>
+      <div class="bottom">
+        <a class="home tool" href="/">{HOME}</a>
+        <button id="tocButton" class="tool" aria-controls="contents" aria-expanded="false">{CONTENTS}</button>
+        <button id="language" class="tool">{LANGUAGE}</button>
+        <a id="noSections" class="tool" hidden>{LIBRARY}</a>
+      </div>
+    </div>
+  </aside>
+  <main>
+    <header class="title">
+      <h1 class="type-display"></h1>
+      <time></time>
+    </header>
+    <article id="essay">
+      <div class="writing" id="opening"></div>
+      <div id="body"></div>
+      <div class="writing" id="closing" hidden></div>
+    </article>
+    <div id="end" class="sign" aria-hidden="true"></div>
+    <footer><a class="index tool">{LIBRARY}</a><a class="other"><span></span>{ARROW}</a></footer>
+  </main>
+</div>
+<aside id="tray" hidden lang="zh-Hans" aria-label="排版">
+  <div class="head">
+    <div class="fonts" role="group" aria-label="正文字体">
+      <button data-font="serif">衬线</button>
+      <button data-font="noto" data-zh hidden>Noto 宋</button>
+      <button data-font="fang" data-zh hidden>仿宋</button>
+      <button data-font="kai" data-zh hidden>楷体</button>
+      <button data-font="sans">无衬线</button>
+    </div>
+    <button id="hide" aria-label="关闭" title="关闭"><svg viewBox="0 0 18 18"><path d="m3.5 3.5 11 11m-11 0 11-11"/></svg></button>
+  </div>
+  <div class="sliders">
+    <label>字号<output for="size"></output><input id="size" type="range" min="14" max="22" step=".25"></label>
+    <label>行高<output for="lead"></output><input id="lead" type="range" min="1.4" max="2.2" step=".01"></label>
+    <label data-zh hidden>字距<output for="tracking"></output><input id="tracking" type="range" min="-0.5" max="1.5" step=".1"></label>
+    <label>段间距<output for="gap"></output><input id="gap" type="range" min="10" max="42" step="1"></label>
+    <label data-zh hidden>章节字号<output for="step"></output><input id="step" type="range" min=".75" max="3" step=".25"></label>
+    <label>栏宽上限<output for="width"></output><input id="width" type="range" min="440" max="700" step="10"></label>
+  </div>
+  <div class="checks">
+    <label><input type="checkbox" id="allnotes">展开旁注</label>
+    <label><input type="checkbox" id="motion" checked>小动效</label>
+    <button id="reset">恢复默认</button>
+  </div>
+</aside>
+<template id="video">
+ <figure>
+  <div class="frame">
+    <button class="poster">
+      <img alt="" decoding="async" referrerpolicy="no-referrer">
+      <span class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 5.75Q7 4 8.65 4.9L19 11.2q1.2.8 0 1.6L8.65 19Q7 20 7 18.2Z"/></svg></span>
+      <span class="fallback"></span>
+    </button>
+    <div class="player" hidden></div>
+  </div>
+  <figcaption hidden><button class="stop"></button><a target="_blank" rel="noopener noreferrer"></a></figcaption>
+ </figure>
+</template>
+<div class="sr" aria-live="polite" role="status"></div>
+<script type="text/plain" id="font-licenses">{CREDITS}</script>
+<script>const book=/*BOOK*/;
+/*JS*/</script>
+</body>
+</html>
