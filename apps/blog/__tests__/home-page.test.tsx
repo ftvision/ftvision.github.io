@@ -31,9 +31,14 @@ describe('English homepage without canvas', () => {
       'Education',
     ]);
     expect(screen.getByRole('link', { name: /About Feitong/ })).toHaveAttribute('href', '/about/');
-    expect(screen.getByRole('region', { name: 'Work' })).toHaveTextContent(
-      'Fundamental Research Labs',
-    );
+    const jobs = within(screen.getByRole('region', { name: 'Work' })).getAllByRole('listitem');
+    const employers = ['OpenAI', 'Fundamental Research Labs', 'Citadel', 'Google'];
+    expect(jobs).toHaveLength(employers.length);
+    employers.forEach((name, i) => expect(jobs[i]).toHaveTextContent(name));
+    expect(jobs[0]).toHaveTextContent('Member of Technical Staff');
+    expect(jobs[0]).toHaveTextContent('2026 – Present');
+    expect(jobs[1]).toHaveTextContent('2024 – 2026');
+    expect(jobs[0].querySelector('time')).toHaveAttribute('datetime', '2026');
     expect(screen.getByRole('region', { name: 'Education' })).toHaveTextContent(
       'Peking University',
     );

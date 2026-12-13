@@ -3,6 +3,8 @@
  * Provides both English and Chinese versions
  */
 
+import { CURRENT_ROLE } from '@/lib/constants';
+
 export type Locale = 'en' | 'zh';
 
 // Main intro content
@@ -39,13 +41,18 @@ export const socialLinks = {
 };
 
 // Work experience data
+const currentJob = { ...CURRENT_ROLE, location: undefined, description: [] };
 export const workExperience = {
   en: [
+    {
+      ...currentJob,
+      dateRange: '2026 - present',
+    },
     {
       title: 'Founding Engineer',
       organization: 'Fundamental Research Labs',
       location: 'Menlo Park, CA',
-      dateRange: '03/2024 - present',
+      dateRange: '03/2024 - 2026',
       description: [
         "Designed, implemented, and maintained the company's CI/CD pipeline, build system, and developer tooling, enabling daily large-scale simulations with 1,000+ AI agents in Minecraft.",
         'Designed and deployed robust cloud infrastructure supporting both user-facing service layers and research-focused evaluation environments.',
@@ -99,10 +106,14 @@ export const workExperience = {
   ],
   zh: [
     {
+      ...currentJob,
+      dateRange: '2026 至今',
+    },
+    {
       title: '创始工程师',
       organization: 'Fundamental Research Labs',
       location: 'Menlo Park, CA',
-      dateRange: '03/2024 至今',
+      dateRange: '03/2024 - 2026',
       description: [
         '设计、实现并维护公司的CI/CD流水线、构建系统和开发者工具，支持每日1000+AI代理在Minecraft中的大规模模拟。',
         '设计并部署稳健的云基础设施，支持面向用户的服务层和研究导向的评估环境。',
