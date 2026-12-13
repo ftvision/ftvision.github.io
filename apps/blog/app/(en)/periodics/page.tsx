@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PeriodicsIndexPage } from '@/components/pages';
 
 export const metadata: Metadata = {
-  title: 'Periodics',
+  title: 'Digest',
   description:
     'Curated digests, changelogs, and notes on technology, AI, and more.',
   alternates: {

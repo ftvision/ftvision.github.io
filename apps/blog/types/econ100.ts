@@ -64,6 +64,8 @@ export interface EconLine {
  * Props for the Econ100Map component
  */
 export interface Econ100MapProps {
+  /** Language when embedded in a Series reading page. */
+  lang?: 'en' | 'zh';
   /** Optional className for container styling */
   className?: string;
   /** Initial view mode */

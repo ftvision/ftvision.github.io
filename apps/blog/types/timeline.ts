@@ -94,6 +94,9 @@ export interface TimelineCategoryInternal extends TimelineCategory {
  * Props for the main TimelineMap component
  */
 export interface TimelineMapProps<T extends TimelineItem> {
+  /** An embedding Series page supplies the title, reading width and language. */
+  seriesLanguage?: 'en' | 'zh';
+
   /** Array of items to display on the timeline */
   items: T[];
 
@@ -135,6 +138,9 @@ export interface TimelineMapProps<T extends TimelineItem> {
  * Props for the internal subway map SVG component
  */
 export interface TimelineSubwayMapProps<T extends TimelineItem> {
+  /** An embedding Series page supplies the title, reading width and language. */
+  seriesLanguage?: 'en' | 'zh';
+
   /** Items to display */
   items: T[];
   /** Function to get category ID from item */
@@ -165,6 +171,9 @@ export interface TimelineSubwayMapProps<T extends TimelineItem> {
  * Props for the timeline table component
  */
 export interface TimelineTableProps<T extends TimelineItem> {
+  /** An embedding Series page supplies the title, reading width and language. */
+  seriesLanguage?: 'en' | 'zh';
+
   /** Items to display */
   items: T[];
   /** Function to get category ID from item */
@@ -175,6 +184,8 @@ export interface TimelineTableProps<T extends TimelineItem> {
   filterCategory?: string | null;
   /** Optional period filter */
   filterPeriod?: string | null;
+  /** Clear the timeline selection without discarding a table search. */
+  onClearFilters?: () => void;
   /** Custom column configuration */
   columns?: TimelineTableColumn<T>[];
   /** Optional className */

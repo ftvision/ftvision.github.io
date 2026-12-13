@@ -105,7 +105,7 @@ export function TimelineLine<T extends TimelineItem>({
         style={{
           fill: 'none',
           stroke: color,
-          strokeWidth: isHighlighted ? 4 : 3,
+          strokeWidth: isHighlighted ? 4 : 'var(--timeline-line-width, 3)',
           strokeLinecap: 'round',
           strokeLinejoin: 'round',
           opacity: isHighlighted ? 1 : 0.8,

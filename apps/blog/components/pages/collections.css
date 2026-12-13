@@ -1,0 +1,77 @@
+/* Keep the Essays archive's paper, type and right-hand date track. */
+.ink-reader .series-shelf .year-row {
+  --inset: 58px;
+  position: relative;
+  padding: 11px 0 15px var(--inset);
+  row-gap: 4px;
+}
+.ink-reader .series-shelf .year-row p {
+  grid-column: 1 / -1;
+  color: var(--grey);
+  font: 400 13px/1.65 var(--sans);
+  letter-spacing: -0.004em;
+  text-wrap: pretty;
+}
+.ink-reader .series-shelf .year-row .work {
+  position: static;
+  font-size: calc(var(--list-size) + 1px);
+  line-height: 1.5;
+}
+/* The sketch and description share the title's link. The translation
+   button sits above it and keeps its own destination. */
+.ink-reader .series-shelf .work::before {
+  inset: 0;
+}
+.ink-reader .series-shelf .sketch {
+  position: absolute;
+  top: 14px;
+  left: 1px;
+  width: 38px;
+  color: var(--secondary-title);
+  stroke-width: 1.35;
+}
+.ink-reader .sketch .accent {
+  stroke: var(--pencil);
+}
+.ink-reader .sketch .soft {
+  opacity: 0.48;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink-reader .series-shelf .year-row:has(.work:is(:hover, :focus-visible)) .accent {
+    animation: ink-sketch 550ms ease-out;
+  }
+  @keyframes ink-sketch {
+    from {
+      stroke-dasharray: 0 100;
+    }
+    to {
+      stroke-dasharray: 100 100;
+    }
+  }
+}
+.ink-reader .digest-list .years h2 span {
+  float: right;
+  font-size: 12px;
+}
+.ink-reader .digest-list .work:has(.issue) {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: baseline;
+}
+.ink-reader .digest-list .issue {
+  font: 400 12px/1.6 var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--grey);
+  letter-spacing: 0.03em;
+}
+@media (max-width: 490px) {
+  .ink-reader .series-shelf .year-row {
+    --inset: 45px;
+  }
+  .ink-reader .series-shelf .sketch {
+    width: 31px;
+  }
+  .ink-reader .digest-list .work:has(.issue) {
+    grid-template-columns: 2.45em minmax(0, 1fr);
+  }
+}

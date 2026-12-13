@@ -34,8 +34,10 @@ export function TimelineTooltip<T extends TimelineItem>({
 
   React.useEffect(() => {
     if (tooltipRef.current) {
-      const rect = tooltipRef.current.getBoundingClientRect();
-      setTooltipSize({ width: rect.width, height: rect.height });
+      // foreignObject dimensions are SVG units. Using the scaled screen
+      // bounds progressively shrinks the tooltip as focus moves between nodes.
+      const { offsetWidth, offsetHeight } = tooltipRef.current;
+      setTooltipSize({ width: offsetWidth, height: offsetHeight });
     }
   }, [item]);
 

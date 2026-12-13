@@ -86,9 +86,17 @@ export function TimelineTable<T extends TimelineItem>({
   categories,
   filterCategory,
   filterPeriod,
+  onClearFilters,
+  seriesLanguage,
   columns: customColumns,
   className,
 }: TimelineTableProps<T>) {
+  const zh = seriesLanguage === 'zh';
+  const searchLabel = zh
+    ? '搜索标题、作者或期刊'
+    : seriesLanguage
+      ? 'Search by title, author or journal'
+      : 'Search by title, subtitle, or description...';
   const [sortKey, setSortKey] = React.useState<string>('id');
   const [sortDirection, setSortDirection] = React.useState<SortDirection>('asc');
   const [searchQuery, setSearchQuery] = React.useState('');
@@ -108,7 +116,7 @@ export function TimelineTable<T extends TimelineItem>({
 
     // Apply search filter
     if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
+      const query = searchQuery.trim().toLowerCase();
       result = result.filter(
         (item) =>
           item.title.toLowerCase().includes(query) ||
@@ -151,7 +159,7 @@ export function TimelineTable<T extends TimelineItem>({
   // Reset to first page when filters change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [filterCategory, searchQuery, sortKey, sortDirection]);
+  }, [filterCategory, filterPeriod, searchQuery, sortKey, sortDirection]);
 
   // Pagination calculations
   const totalPages = Math.ceil(displayedItems.length / ITEMS_PER_PAGE);
@@ -183,7 +191,8 @@ export function TimelineTable<T extends TimelineItem>({
       <div className="mb-4">
         <input
           type="text"
-          placeholder="Search by title, subtitle, or description..."
+          placeholder={searchLabel}
+          aria-label={searchLabel}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="min-h-11 w-full rounded-md border border-border bg-ground-primary px-3 py-2 text-sm text-figure-primary placeholder:text-figure-muted focus:border-action-primary focus:outline-none focus:ring-1 focus:ring-action-primary"
@@ -191,17 +200,24 @@ export function TimelineTable<T extends TimelineItem>({
       </div>
 
       {/* Results count */}
-      <p className="mb-2 text-sm text-figure-secondary">
-        Showing {startIndex + 1}-{Math.min(endIndex, displayedItems.length)} of {displayedItems.length} items
+      <p className="mb-2 text-sm text-figure-secondary" role="status">
+        {displayedItems.length > 0 && (zh
+          ? `第 ${startIndex + 1}–${Math.min(endIndex, displayedItems.length)} 篇，共 ${displayedItems.length} 篇`
+          : `Showing ${startIndex + 1}-${Math.min(endIndex, displayedItems.length)} of ${displayedItems.length} ${seriesLanguage ? 'papers' : 'items'}`)}
         {filterCategory && (
           <span className="ml-2">
-            in <strong>{getCategoryName(categories, filterCategory)}</strong>
+            {!zh && 'in '}<strong>{getCategoryName(categories, filterCategory)}</strong>
           </span>
         )}
         {filterPeriod && (
           <span className="ml-2">
-            from <strong>{filterPeriod}</strong>
+            {!zh && 'from '}<strong>{filterPeriod}</strong>
           </span>
+        )}
+        {onClearFilters && (
+          <button type="button" className="ml-3" onClick={onClearFilters}>
+            {zh ? '清除筛选' : 'Clear filters'}
+          </button>
         )}
       </p>
 
@@ -218,10 +234,19 @@ export function TimelineTable<T extends TimelineItem>({
                       ? 'cursor-pointer hover:text-figure-primary'
                       : ''
                   }`}
-                  onClick={() => column.sortable !== false && handleSort(column.key)}
+                  data-column={column.key}
+                  aria-sort={
+                    sortKey === column.key
+                      ? (sortDirection === 'asc' ? 'ascending' : 'descending')
+                      : undefined
+                  }
                 >
-                  {column.header}
-                  <SortIndicator columnKey={column.key} />
+                  {column.sortable === false ? column.header : (
+                    <button type="button" onClick={() => handleSort(column.key)}>
+                      {column.header}
+                      <SortIndicator columnKey={column.key} />
+                    </button>
+                  )}
                 </th>
               ))}
             </tr>
@@ -233,7 +258,7 @@ export function TimelineTable<T extends TimelineItem>({
                 className="border-b border-border/50 transition-colors hover:bg-ground-secondary"
               >
                 {columns.map((column) => (
-                  <td key={column.key} className="px-2 py-2">
+                  <td key={column.key} data-column={column.key} className="px-2 py-2">
                     {column.render ? column.render(item) : String(item[column.key as keyof T] ?? '')}
                   </td>
                 ))}
@@ -245,15 +270,15 @@ export function TimelineTable<T extends TimelineItem>({
 
       {displayedItems.length === 0 && (
         <p className="py-8 text-center text-figure-muted">
-          No items found matching your search.
+          {zh ? '未找到符合条件的论文。' : 'No items found matching your search.'}
         </p>
       )}
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="timeline-pagination mt-4 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-sm text-figure-secondary">
-            Page {currentPage} of {totalPages}
+            {zh ? `第 ${currentPage} 页，共 ${totalPages} 页` : `Page ${currentPage} of ${totalPages}`}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -261,7 +286,7 @@ export function TimelineTable<T extends TimelineItem>({
               onClick={() => setCurrentPage(1)}
               disabled={currentPage === 1}
               className="min-h-11 min-w-11 rounded px-3 py-2 text-sm transition-colors hover:bg-ground-secondary disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label="First page"
+              aria-label={zh ? '首页' : 'First page'}
             >
               «
             </button>
@@ -270,9 +295,9 @@ export function TimelineTable<T extends TimelineItem>({
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
               className="min-h-11 rounded px-3 py-2 text-sm transition-colors hover:bg-ground-secondary disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label="Previous page"
+              aria-label={zh ? '上一页' : 'Previous page'}
             >
-              ‹ Prev
+              {zh ? '‹ 上一页' : '‹ Prev'}
             </button>
             <div className="flex flex-wrap items-center gap-1">
               {Array.from({ length: totalPages }, (_, i) => i + 1)
@@ -294,6 +319,7 @@ export function TimelineTable<T extends TimelineItem>({
                       <button
                         type="button"
                         onClick={() => setCurrentPage(page)}
+                        aria-current={currentPage === page ? 'page' : undefined}
                         className={`min-h-11 min-w-11 rounded px-3 py-2 text-sm transition-colors ${
                           currentPage === page
                             ? 'bg-action-primary text-white'
@@ -311,16 +337,16 @@ export function TimelineTable<T extends TimelineItem>({
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
               className="min-h-11 rounded px-3 py-2 text-sm transition-colors hover:bg-ground-secondary disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label="Next page"
+              aria-label={zh ? '下一页' : 'Next page'}
             >
-              Next ›
+              {zh ? '下一页 ›' : 'Next ›'}
             </button>
             <button
               type="button"
               onClick={() => setCurrentPage(totalPages)}
               disabled={currentPage === totalPages}
               className="min-h-11 min-w-11 rounded px-3 py-2 text-sm transition-colors hover:bg-ground-secondary disabled:cursor-not-allowed disabled:opacity-50"
-              aria-label="Last page"
+              aria-label={zh ? '末页' : 'Last page'}
             >
               »
             </button>

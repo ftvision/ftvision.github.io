@@ -73,6 +73,8 @@ export interface NodePosition {
  * Props for the Vision100Map component
  */
 export interface Vision100MapProps {
+  /** Language when embedded in a Series reading page. */
+  lang?: 'en' | 'zh';
   /** Optional className for container styling */
   className?: string;
   /** Initial view mode */

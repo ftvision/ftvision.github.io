@@ -23,6 +23,20 @@ const categories: TimelineCategory[] = SUBWAY_LINES.map((line) => ({
   color: line.color,
 }));
 
+const topicLabels: Record<(typeof SUBWAY_LINES)[number]["id"], string> = {
+  "receptive-fields": "感受野与生理学",
+  "attention": "注意力",
+  "motion": "运动知觉",
+  "computational": "计算与编码",
+  "color-vision": "色觉",
+  "object-recognition": "物体识别",
+  "brain-mapping": "脑图谱与 fMRI",
+};
+const chineseCategories: TimelineCategory[] = SUBWAY_LINES.map((line) => ({
+  ...line,
+  name: topicLabels[line.id],
+}));
+
 /**
  * Convert Vision100 decades to TimelinePeriod format
  */
@@ -42,6 +56,7 @@ function getVision100Columns(
     name: string;
     resolvedColor: string;
   }>,
+  zh: boolean,
 ): TimelineTableColumn<VisionPaper>[] {
   return [
     {
@@ -52,7 +67,7 @@ function getVision100Columns(
     },
     {
       key: "year",
-      header: "Year",
+      header: zh ? "年份" : "Year",
       sortable: true,
       render: (paper) => (
         <span className="text-figure-secondary">{paper.year}</span>
@@ -60,7 +75,7 @@ function getVision100Columns(
     },
     {
       key: "authors",
-      header: "Author",
+      header: zh ? "作者" : "Author",
       sortable: true,
       sortKey: (paper) => paper.firstAuthor,
       render: (paper) => (
@@ -69,7 +84,7 @@ function getVision100Columns(
     },
     {
       key: "title",
-      header: "Title",
+      header: zh ? "标题" : "Title",
       sortable: false,
       render: (paper) => (
         <div className="max-w-md">
@@ -82,7 +97,7 @@ function getVision100Columns(
     },
     {
       key: "topic",
-      header: "Topic",
+      header: zh ? "主题" : "Topic",
       sortable: true,
       sortKey: (paper) => paper.topic,
       render: (paper) => {
@@ -139,22 +154,25 @@ function renderPaperTooltip(paper: VisionPaper): React.ReactNode {
  * Set `hero={true}` to break out of the content column and span full viewport width.
  */
 export function Vision100Map({
+  lang,
   className,
   defaultView = "map",
   hero = false,
 }: Vision100MapProps) {
   // Resolve categories to get colors for table columns
+  const zh = lang === "zh";
+  const topics = zh ? chineseCategories : categories;
   const resolvedCategories = React.useMemo(() => {
-    return categories.map((cat, index) => ({
+    return topics.map((cat, index) => ({
       id: cat.id,
       name: cat.name,
       resolvedColor: cat.color ?? `var(--color-data-${(index % 6) + 1})`,
     }));
-  }, []);
+  }, [topics]);
 
   const tableColumns = React.useMemo(
-    () => getVision100Columns(resolvedCategories),
-    [resolvedCategories],
+    () => getVision100Columns(resolvedCategories, zh),
+    [resolvedCategories, zh],
   );
 
   // Adapt VisionPaper to TimelineItem interface
@@ -168,10 +186,11 @@ export function Vision100Map({
     <TimelineMap
       items={items}
       getCategory={(paper) => paper.topic}
-      categories={categories}
+      categories={topics}
+      seriesLanguage={lang}
       periods={periods}
-      title="100 Vision Science Papers"
-      subtitle="Compiled by Dr. Yury Petrov (2007)"
+      title={zh ? "100 篇视觉研究文献" : "100 Vision Science Papers"}
+      subtitle={zh ? "Yury Petrov 博士整理于 2007 年" : "Compiled by Dr. Yury Petrov (2007)"}
       renderTooltip={renderPaperTooltip}
       tableColumns={tableColumns}
       defaultView={defaultView}

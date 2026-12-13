@@ -1,0 +1,262 @@
+/* Only the instrument widens. Its credit, controls and notes stay on the
+   same measure as the text that introduces the collection. */
+.ink-reader .ink-series .timeline-map {
+  --chart-width: min(1080px, 100vw - 2 * var(--gutter));
+  --color-bg-primary: var(--paper);
+  --color-text-secondary: var(--secondary-title);
+  --color-border-default: var(--grey);
+  /* The seventh line otherwise matches the first in the default palette. */
+  --color-accent-primary: color-mix(in srgb, var(--pencil), var(--ink) 32%);
+  --timeline-line-width: 1.65;
+  --timeline-ring-width: 1.8;
+  width: var(--chart-width);
+  margin-inline: calc((100% - var(--chart-width)) / 2);
+  letter-spacing: normal;
+  color: var(--secondary-title);
+  font: 400 var(--meta-size)/1.55 var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.ink-series .timeline-map :is(.timeline-header, .timeline-stats) {
+  max-width: var(--width);
+  margin-inline: auto;
+  gap: 4px 16px;
+}
+.ink-series .timeline-header {
+  margin-block: 0 8px;
+}
+.ink-series .timeline-header p,
+.ink-series .timeline-table > p,
+.ink-series .timeline-table .text-sm {
+  font: inherit;
+  color: var(--grey);
+}
+.ink-series .timeline-modes {
+  gap: 18px;
+  border: 0;
+  margin-inline-start: auto;
+}
+.ink-series .timeline-modes button {
+  background: none;
+  color: var(--grey);
+  padding: 8px 0;
+  font: inherit;
+}
+.ink-series .timeline-modes button:is([aria-pressed='true'], :hover, :focus-visible),
+.ink-series .timeline-table button[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--pencil);
+  text-underline-offset: 0.45em;
+}
+.ink-series .timeline-map > .overflow-x-auto {
+  margin: 0;
+  padding: 0;
+  /* Narrow windows open on the legend and recent years. Keep the
+     timeline, labels and scroll hint in their original direction. */
+  direction: rtl;
+}
+.ink-series .timeline-map .overflow-x-auto {
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.ink-series .timeline-map > .overflow-x-auto > * {
+  direction: ltr;
+}
+.ink-series .timeline-canvas {
+  min-width: 930px;
+}
+.ink-series .timeline-canvas svg {
+  pointer-events: auto;
+  stroke: none;
+  fill: currentColor;
+}
+.ink-series .timeline-canvas :is(.timeline-lines, .timeline-nodes, .category-labels) {
+  filter: saturate(0.66);
+}
+.ink-series .timeline-canvas foreignObject > div {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 6%);
+}
+.ink-series .timeline-canvas foreignObject p {
+  color: var(--secondary-title);
+}
+.ink-series .timeline-canvas foreignObject p:first-child {
+  font: 500 16px/1.4 var(--serif);
+  color: var(--ink);
+}
+.ink-series .timeline-canvas foreignObject .absolute {
+  display: none;
+}
+.ink-series .timeline-canvas .period-labels {
+  color: var(--grey);
+}
+.ink-series .timeline-canvas [role='button']:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+.ink-series .timeline-map .timeline-hint {
+  position: sticky;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: var(--grey);
+}
+@media (max-width: 993px) {
+  .ink-series .timeline-map > .overflow-x-auto {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 22px,
+      black calc(100% - 8px),
+      transparent
+    );
+  }
+  .ink-series .timeline-map .timeline-hint {
+    display: block;
+  }
+}
+.ink-series .timeline-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: var(--grey);
+}
+.ink-series .timeline-stats button,
+.ink-series .timeline-table > p button {
+  color: var(--secondary-title);
+  text-decoration: underline;
+  text-decoration-color: var(--pencil);
+  text-underline-offset: 0.45em;
+}
+.ink-series .timeline-table input {
+  background: var(--paper);
+  border: solid var(--rule);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding-inline: 0;
+  font-size: var(--ui-size);
+  color: var(--ink);
+  box-shadow: none;
+}
+.ink-series .timeline-table input:focus {
+  border-color: var(--pencil);
+}
+.ink-series .timeline-table table {
+  min-width: 820px;
+}
+.ink-series .timeline-table :is(tr, .border-t) {
+  border-color: var(--rule);
+}
+.ink-series .timeline-table tbody tr:hover {
+  background: color-mix(in srgb, var(--paper), var(--ink) 2%);
+}
+.ink-series .timeline-table :is(th, td) {
+  padding-block: 12px;
+  font-weight: 400;
+  vertical-align: top;
+}
+.ink-series .timeline-table :is(th, td) > :is(.text-figure-muted, .text-figure-secondary),
+.ink-series .timeline-table th {
+  color: var(--grey);
+  white-space: nowrap;
+}
+.ink-series .timeline-table .line-clamp-2 {
+  display: block;
+  font: 400 var(--ui-size)/1.5 var(--serif);
+  color: var(--ink);
+}
+.ink-series .timeline-table .text-xs {
+  color: var(--grey);
+}
+.ink-series .timeline-table td > .rounded-full {
+  padding-inline: 0;
+  color: var(--secondary-title) !important;
+  background: none !important;
+}
+.ink-series .timeline-table td > .rounded-full span {
+  flex-shrink: 0;
+  filter: saturate(0.66);
+}
+.ink-series .timeline-table button {
+  color: var(--secondary-title);
+  background: transparent;
+  font: inherit;
+}
+.ink-series .timeline-table button:enabled:hover {
+  color: var(--pencil);
+}
+.ink-series .timeline-table a.line-clamp-2 {
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.ink-series .timeline-table a.line-clamp-2:hover {
+  text-decoration-color: var(--pencil);
+}
+/* Keep each citation together on small screens. Sorting still lives in
+   the column headings and the reader can see the complete title. */
+@media (max-width: 895px) {
+  .ink-series .timeline-table table {
+    min-width: 0;
+  }
+  .ink-series .timeline-table :is(table, thead, tbody) {
+    display: block;
+  }
+  .ink-series .timeline-table tr {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 15px;
+  }
+  .ink-series .timeline-table :is(th, td) {
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  .ink-series .timeline-table thead tr {
+    justify-content: space-between;
+    padding-block: 0;
+  }
+  .ink-series .timeline-table th button {
+    min-height: 42px;
+  }
+  .ink-series .timeline-table th[data-column='title'] {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .ink-series .timeline-table td[data-column='topic'] {
+    margin-left: auto;
+  }
+  .ink-series .timeline-table td:is([data-column='title'], [data-column='authors']) {
+    flex: 0 0 100%;
+    order: 1;
+  }
+  .ink-series .timeline-table td[data-column='authors'] {
+    order: 2;
+  }
+  .ink-series .timeline-table .max-w-md {
+    max-width: none;
+  }
+  .ink-series .timeline-pagination {
+    flex-direction: column;
+    align-items: center;
+    border: 0;
+    padding: 0;
+  }
+  .ink-series .timeline-pagination > div:last-child {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
+    text-align: center;
+    gap: 0;
+  }
+  .ink-series .timeline-pagination > div > div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    gap: 0;
+  }
+}

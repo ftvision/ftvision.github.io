@@ -105,7 +105,11 @@ export function TimelineSubwayMap<T extends TimelineItem>({
   onCategoryClick,
   renderTooltip,
   title,
+  seriesLanguage,
 }: TimelineSubwayMapProps<T>) {
+  const zh = seriesLanguage === 'zh';
+  const describeFilter = (label: string, selected: boolean) =>
+    zh ? `筛选${label}${selected ? '（已选）' : ''}` : `Filter by ${label}${selected ? ' (selected)' : ''}`;
   const [activeItem, setActiveItem] = React.useState<T | null>(null);
   const [focusedItem, setFocusedItem] = React.useState<T | null>(null);
 
@@ -139,11 +143,11 @@ export function TimelineSubwayMap<T extends TimelineItem>({
 
   return (
     <svg
-      viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+      viewBox={seriesLanguage ? '0 30 1200 470' : `0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
       className={className}
       style={{ width: '100%', height: 'auto' }}
       preserveAspectRatio="xMidYMid meet"
-      role="img"
+      role={seriesLanguage ? 'group' : 'img'}
       aria-label={title || 'Timeline subway map visualization'}
     >
       {/* Background */}
@@ -173,7 +177,7 @@ export function TimelineSubwayMap<T extends TimelineItem>({
                 }
               }}
               aria-pressed={isSelected}
-              aria-label={`Filter by ${period.label}${isSelected ? ' (selected)' : ''}`}
+              aria-label={describeFilter(period.label, isSelected)}
             >
               {/* Invisible hit area for easier clicking */}
               <rect
@@ -251,7 +255,7 @@ export function TimelineSubwayMap<T extends TimelineItem>({
                 }
               }}
               aria-pressed={isSelected}
-              aria-label={`Filter by ${category.name}${isSelected ? ' (selected)' : ''}`}
+              aria-label={describeFilter(category.name, isSelected)}
             >
               {/* Invisible hit area for easier clicking */}
               <rect
@@ -362,7 +366,7 @@ export function TimelineSubwayMap<T extends TimelineItem>({
       )}
 
       {/* Title */}
-      {title && (
+      {title && !seriesLanguage && (
         <text
           x={SVG_WIDTH / 2}
           y={30}

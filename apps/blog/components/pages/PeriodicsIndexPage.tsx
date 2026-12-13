@@ -1,47 +1,63 @@
-import { getAllPeriodics } from '@/lib/periodics';
+import { InkArchiveHeader } from '@/components/essay/ink/InkArchiveHeader';
+import { digestCaption } from '@/lib/digest-captions';
 import { translate, type Language } from '@/lib/i18n';
-import { PeriodicList } from '@/components/periodic';
+import { collectionPath, periodicArchive } from '@/lib/ink-collections';
+import './collections.css';
 
 export interface PeriodicsIndexPageProps {
-  /** Language for the page content */
   language?: Language;
 }
 
-/**
- * Shared PeriodicsIndexPage component
- *
- * Displays all periodics in a chronological archive view.
- * Used by both `/periodics` (English) and `/zh/periodics` (Chinese) routes.
- *
- * This is a server component that fetches all periodics at build time.
- */
 export function PeriodicsIndexPage({ language = 'en' }: PeriodicsIndexPageProps) {
-  const basePath = language === 'zh' ? '/zh/periodics' : '/periodics';
-  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
-
-  // Get all periodics for this language at build time
-  const allPeriodics = getAllPeriodics({ language, includeDrafts: false });
-
+  const zh = language === 'zh';
+  const issues = periodicArchive(language);
+  const date = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+  const years = new Map<string, typeof issues>();
+  for (const row of issues) {
+    const year = row.work.date.slice(0, 4);
+    if (!years.has(year)) years.set(year, []);
+    years.get(year)!.push(row);
+  }
+  const allChinese = !zh && issues.length > 0 && issues.every(({ work }) => work.lang === 'zh');
   return (
-    <main className="mx-auto max-w-5xl lg:max-w-6xl px-inset-lg py-12">
-      {/* Page header */}
-      <header className="mb-8">
-        <h1 className="text-display font-serif text-figure-primary mb-2">
-          {t('periodics.title')}
-        </h1>
-        <p className="text-body-lg text-figure-secondary">
-          {t('periodics.description')}
-        </p>
-      </header>
-
-      {/* Periodic list */}
-      <PeriodicList
-        periodics={allPeriodics}
-        layout="list"
-        basePath={basePath}
-        language={language}
-        emptyMessage={t('periodics.empty')}
-      />
-    </main>
+    <div className="archive digest-list">
+      <InkArchiveHeader language={language} section="periodics" />
+      {!issues.length && <p>{translate(language, 'periodics.empty')}</p>}
+      {Array.from(years, ([year, rows], i) => (
+        <section className="years" key={year}>
+          <h2 className="type-h2">
+            {year}
+            {allChinese && i === 0 && <span>Notes in Chinese</span>}
+          </h2>
+          {rows.map(({ work }) => {
+            const caption = digestCaption(work.slug, language);
+            return (
+              <div key={work.slug} className="year-row">
+                <a
+                  className="work"
+                  href={collectionPath(work)}
+                  hrefLang={work.lang}
+                  aria-label={caption ? `${work.title} · ${caption.topic}` : work.title}
+                >
+                  {caption ? (
+                    <>
+                      <span className="issue">{caption.issue}</span>
+                      {caption.topic}
+                    </>
+                  ) : (
+                    work.title
+                  )}
+                </a>
+                <time dateTime={work.date}>{date.format(new Date(work.date))}</time>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
   );
 }

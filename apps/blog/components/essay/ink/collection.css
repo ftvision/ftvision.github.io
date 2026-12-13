@@ -40,6 +40,8 @@
   padding-block: 7px;
 }
 .ink-reader .year-row .work {
+  /* The language attribute identifies the destination, even on mixed lists. */
+  font-family: inherit;
   position: relative;
   justify-self: start;
   min-width: 0;

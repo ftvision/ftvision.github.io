@@ -9,13 +9,13 @@ import {
   ThemeSelector,
 } from '@/components/layout';
 
-// The profile, About and essays supply their own navigation. The shared layout
+// The profile, collections and readers supply their own navigation. The shared layout
 // persists when readers follow a link or return via browser history.
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const standalone =
     /^\/(?:zh\/?)?$/.test(path) ||
-    /^\/(?:zh\/)?(?:essays|about)(?:\/|$)/.test(path);
+    /^\/(?:zh\/)?(?:essays|series|periodics|about)(?:\/|$)/.test(path);
   return (
     <>
       {!standalone && (

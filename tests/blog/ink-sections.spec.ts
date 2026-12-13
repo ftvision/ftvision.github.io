@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test.use({ baseURL: process.env.BLOG_BASE_URL ?? 'http://localhost:3003' });
 
+const currentIssue = '/zh/periodics/digest-017/';
+
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', (route) =>
     route.fulfill({ contentType: 'text/css', body: '' }),
@@ -11,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-for (const section of ['about']) {
+for (const section of ['series', 'periodics', 'about']) {
   test(`${section} switches editions without losing the section or its home link`, async ({
     page,
   }) => {
@@ -38,6 +40,67 @@ for (const section of ['about']) {
 for (const lang of ['en', 'zh']) {
   const zh = lang === 'zh';
   const base = zh ? '/zh/' : '/';
+
+  test(`${lang} series links to both local reading lists`, async ({ page }) => {
+    await page.goto(base + 'series/');
+    for (const slug of ['econ-100', 'vision-100']) {
+      const path = `${base}series/${slug}${zh ? '-zh' : ''}/`;
+      const link = page.locator(`.archive a.work[href="${path}"]`);
+      await expect(link).toBeVisible();
+      expect(
+        await link.evaluate(
+          (title) =>
+            getComputedStyle(title).fontFamily ===
+            getComputedStyle(title.parentElement!).fontFamily,
+        ),
+      ).toBe(true);
+    }
+  });
+
+  test(`${lang} paper map keeps its decade filter in the table`, async ({ page }) => {
+    await page.setViewportSize(zh ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+    const path = zh ? '/zh/series/econ-100-zh/' : '/series/vision-100/';
+    await page.goto(base + 'series/');
+    await page.locator(`.archive a.work[href="${path}"]`).click();
+    await expect(page).toHaveURL(path);
+    await expect(page.locator('h1')).toHaveCount(1);
+
+    // The static SVG is visible before the reader has attached its keyboard handlers.
+    const map = page.locator('.ink-series.ready .timeline-map');
+    const papers = map.locator('.timeline-node');
+    const total = zh ? 104 : 100;
+    const earliest = zh ? 4 : 2;
+    await expect(papers).toHaveCount(total);
+    await map.locator('.period-labels [role="button"]').first().press('Enter');
+    await expect(papers).toHaveCount(earliest);
+    await map.getByRole('button', { name: zh ? '表格' : 'Table', exact: true }).click();
+    const years = map.locator('tbody [data-column="year"]');
+    const decade = zh ? /^196\d$/ : /^195\d$/;
+    await expect(years).toHaveText(Array.from({ length: earliest }, () => decade));
+    await expect(map.locator('tbody [data-column="title"]').first()).toBeInViewport();
+
+    const clear = map.getByRole('button', { name: zh ? '清除筛选' : 'Clear filters' });
+    await clear.click();
+    await expect(years).toHaveCount(10);
+    await expect(clear).toHaveCount(0);
+    await map.getByRole('button', { name: zh ? '图谱' : 'Map', exact: true }).click();
+    await expect(papers).toHaveCount(total);
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    expect(fits).toBe(true);
+  });
+
+  test(`${lang} digest catalogue links only to the 17 published Chinese issues`, async ({
+    page,
+  }) => {
+    await page.goto(base + 'periodics/');
+    const links = page.locator('.archive a.work');
+    const expected = Array.from(
+      { length: 17 },
+      (_, i) => `/zh/periodics/digest-${String(i + 1).padStart(3, '0')}/`,
+    );
+    const paths = await links.evaluateAll((rows) => rows.map((row) => row.getAttribute('href')));
+    expect(paths.sort()).toEqual(expected);
+  });
 
   test(`${lang} About shows attempts without repeating the full résumé`, async ({ page }) => {
     await page.goto(base + 'about/');
@@ -126,6 +189,27 @@ for (const lang of ['en', 'zh']) {
   });
 }
 
+test('Digest 017 keeps its entries, chapter navigation and link back to the catalogue', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/periodics/');
+  await page.locator(`.archive a.work[href="${currentIssue}"]`).click();
+  await expect(page).toHaveURL(currentIssue);
+  await expect(page.locator('.title h1')).toContainText('Digest 017');
+  await expect(page.locator('.title time')).toHaveAttribute('datetime', '2021-01-15');
+  await expect(page.locator('#essay .digest-note')).toHaveCount(13);
+  await page.locator('#more').click();
+  await page.locator('#tocButton').click();
+  await page.locator('#contents nav a').filter({ hasText: '网络学习' }).click();
+  await expect(page.locator('#essay h2').filter({ hasText: '网络学习' })).toBeInViewport();
+  const index = page.locator('footer a.index');
+  await expect(index).toHaveAttribute('href', '/zh/periodics/');
+  await index.click();
+  await expect(page).toHaveURL('/zh/periodics/');
+  await expect(page.locator(`.archive a.work[href="${currentIssue}"]`)).toBeVisible();
+});
+
 test.describe('Static export without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -140,5 +224,12 @@ test.describe('Static export without JavaScript', () => {
     await attempt.locator('a').click();
     await expect(page).toHaveURL('/zh/essays/your-own-rejection-letter-zh/');
     await expect(page.locator('.title h1')).toContainText('别再给自己写拒信');
+  });
+
+  test('the old English issue URL refreshes to the Chinese original', async ({ page }) => {
+    await page.goto('/periodics/digest-017/');
+    await expect(page).toHaveURL(currentIssue);
+    await expect(page.locator('.title h1')).toContainText('Digest 017');
+    await expect(page.locator('#essay .digest-note').last()).toBeVisible();
   });
 });
