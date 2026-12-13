@@ -28,7 +28,7 @@ npx playwright test --project=blog
 ```
 
 Use the narrowest relevant validation command. Build tokens after token changes.
-Storybook-dependent tests require Storybook to be running.
+Follow the local Playwright webServer settings for Storybook.
 
 ## Project Map
 
@@ -59,57 +59,8 @@ interactive publication surfaces, load
 work through the canonical typography and responsive-composition contracts;
 `design-qa.md` is visual-review history, not the current specification.
 
-## Blog Writing Workflow
+## Editorial work
 
-Use GitHub Issues as the lightweight source of truth for essay and personal-IP
-writing work. Do not introduce GitHub Projects, Actions, Wiki pages, or heavier
-process unless the user explicitly asks for them.
+For essay development and distribution, follow `plan/writing-workflow/README.md`. Use the provided GitHub issue or draft its body locally first. Track idea, thesis, strongest objection, reader, angle, outline, draft/PR, packaging, distribution and outcomes there. Avoid heavier processes unless asked. For a scoped edit, preserve the requested scope.
 
-For essays, follow:
-
-```text
-Capture -> Thesis -> Angle -> Outline -> Draft -> Structural Edit -> Line Edit -> Package -> Distribute -> Learn
-```
-
-When the user wants to develop an essay, post, series, or distribution plan:
-
-1. Start from an existing GitHub issue when one is provided.
-2. If no issue exists, help draft a GitHub issue body before drafting prose.
-3. Treat the issue as the canonical place for the raw idea, thesis,
-   counterargument, target reader, angle, outline, packaging notes, and
-   distribution plan.
-4. Preserve the user's authorship. Prefer thesis sharpening, structure feedback,
-   and line-level critique before writing long essay body text.
-5. When prose enters the repository, use a branch and PR for MDX edits and link
-   the PR back to the issue.
-
-Issue shape:
-
-```markdown
-## Raw idea
-
-## Thesis
-
-## Strongest counterargument
-
-## Target reader
-
-## Angle
-
-## Outline
-
-## Draft / PR
-
-## Packaging
-
-## Distribution
-
-## Learnings after publication
-```
-
-## Editing Safety
-
-- Do not overwrite user-authored essay prose unless asked.
-- Keep content metadata (`type`, `topics`, `lang`, `draft`) intentional.
-- Do not add process for its own sake; issues should create focus, not replace
-  writing.
+Preserve authorship. Prioritize thesis, structure and line feedback. Only overwrite authored prose on request. Check `type`, `topics`, `lang` and `draft`. Use a branch and linked PR for repository prose changes within authorization. Drafting alone does not authorize posting.
