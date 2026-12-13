@@ -1,46 +1,60 @@
-import { getAllEssays } from '@/lib/essays';
-import { translate, type Language } from '@/lib/i18n';
-import { EssaysPageContent } from './EssaysPageContent';
+import { InkIcon } from '@/components/essay/ink/InkIcon';
+import { essayArchive, essayPath } from '@/lib/ink-essays';
+import type { Language } from '@/types/content';
 
 export interface EssaysIndexPageProps {
-  /** Language for the page content */
   language?: Language;
 }
 
-/**
- * Shared EssaysIndexPage component
- *
- * Displays all essays with type and topic filters.
- * Used by both `/essays` (English) and `/zh/essays` (Chinese) routes.
- *
- * This is a server component that fetches all essays at build time
- * and delegates filtering to the client-side EssaysPageContent component.
- */
 export function EssaysIndexPage({ language = 'en' }: EssaysIndexPageProps) {
-  const basePath = language === 'zh' ? '/zh/essays' : '/essays';
-  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
-
-  // Get all essays for this language at build time
-  const allEssays = getAllEssays({ language, includeDrafts: false });
+  const zh = language === 'zh';
+  const date = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {
+    day: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
 
   return (
-    <main className="mx-auto max-w-3xl px-inset-lg py-16">
-      {/* Page header - static content */}
-      <header className="mb-10">
-        <h1 className="type-display text-balance text-figure-primary">
-          {t('nav.essays')}
-        </h1>
-        <p className="mt-3 type-body text-figure-secondary">
-          {t('site.tagline')}
-        </p>
+    <div className="archive">
+      <header className="the-top">
+        <a className="home-link" href={zh ? '/zh/' : '/'}>
+          Feitong Yang
+        </a>
+        <h1 className="type-display">{zh ? '文章' : 'Essays'}</h1>
+        <a
+          className="page-lang tool"
+          href={zh ? '/essays/' : '/zh/essays/'}
+          hrefLang={zh ? 'en' : 'zh'}
+          aria-label={zh ? 'English · Essays' : '中文 · 文章'}
+        >
+          <InkIcon name="translate" />
+        </a>
       </header>
-
-      {/* Client-side filtering */}
-      <EssaysPageContent
-        essays={allEssays}
-        language={language}
-        basePath={basePath}
-      />
-    </main>
+      {Array.from(essayArchive(language), ([year, rows]) => (
+        <section className="years" key={year}>
+          <h2 className="type-h2">{year}</h2>
+          {rows.map(({ essay, alternate }) => (
+            <div className="year-row" key={essay.slug}>
+              <a className="work" lang={essay.lang} href={essayPath(essay)}>
+                {essay.title}
+              </a>
+              <time dateTime={essay.date}>
+                {date.format(new Date(essay.date))}
+              </time>
+              {alternate && (
+                <a
+                  className="alt tool"
+                  href={essayPath(alternate)}
+                  hrefLang={alternate.lang}
+                  aria-label={`${alternate.lang === 'zh' ? '中文' : 'English'} · ${alternate.title}`}
+                >
+                  <InkIcon name="translate" />
+                </a>
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
   );
 }

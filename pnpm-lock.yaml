@@ -90,6 +90,9 @@ importers:
       '@blog/config':
         specifier: workspace:*
         version: link:../../packages/config
+      '@fontsource-variable/source-serif-4':
+        specifier: ^5.2.9
+        version: 5.2.9
       '@fontsource/noto-serif-sc':
         specifier: ^5.2.9
         version: 5.2.9

@@ -1387,3 +1387,62 @@ final result: passed
 - Verified widths: 390, 640, 800, 801, 895, 896, 897, 900, 1024, and 1440px.
 
 final result: passed
+
+## English personal homepage — 2026-12-11
+
+The personal profile supersedes the 3D landing page at `/` only. Its system
+sans, 14.75px body at default zoom, 1.66 intro leading, 44px section gaps and
+10px list gaps are local to the homepage. The Chinese landing page and the
+publication studies keep their existing typography.
+
+- Compared the static export with the approved profile at 24 widths from
+  320px to 1440px, including 559, 560 and 561px. The first pass inherited
+  wider tracking in the introduction. With local tracking restored, the
+  heading, text runs and date columns matched within 0.5px.
+- Checked long press, touch, keyboard navigation, visible focus and the
+  ordinary links with JavaScript disabled. The original resize pass could
+  leave the resting cat over the name. In reduced motion the cat now follows
+  the right end of the header rule. The menu outlines are set directly on
+  the SVG path so the reused illustrations retain their ink strokes.
+
+## English homepage reading lists — 2026-12-12
+
+The Series and Digest lists share one position on white paper. The normal-speed
+drum replaces the animation study controls. Mochi taps the section label on
+entry when it is in view. The narrow layout keeps the label above the list.
+
+- Compared the static export with both faces of the selected prototype at
+  24 widths from 320px to 1440px. Header, visible section, row and date
+  rectangles matched to the nearest pixel. No horizontal overflow appeared.
+- Checked the paw contact and the 890ms roll in Chrome at 390px and 1440px.
+  Hovering over the heading paused automatic changes. With reduced motion the
+  toggle switched lists immediately and retained keyboard focus. With scripts
+  disabled the Series links remained available.
+
+## Bilingual essays — 2026-12-12
+
+The archive and reader use the same white paper as the profile. English text
+uses Source Serif 4 at 14.5px with 1.99 leading. Chinese uses Songti at 14px
+with 28px lines, 1.5px tracking and a 22px paragraph gap. Press A to try other
+faces and sizes. The preferences are separate for each language and face.
+
+- Checked both archive pages and all 22 published editions at 320, 390 and
+  1440px in Chrome. Each page had one main title, no horizontal overflow,
+  no duplicate IDs and no broken chapter or reference anchors.
+- Followed the title from the archive to the reader and back, including after
+  visiting About. Checked both languages of the three-depth essay and the
+  embedded video controls. The embed check covers the poster, player URL and
+  close action. It does not check streaming.
+- A late scroll event after choosing a chapter could close a newly opened
+  menu. The menu now compares the current scroll position with the position
+  when it opened. In narrow Chinese paragraphs the note marker stays with
+  the preceding text. Static pages retain the full text without JavaScript.
+
+## Homepage work history — 2026-12-12
+
+OpenAI appears first. Fundamental Research Labs ends in 2026, and Citadel
+and Google remain visible. Checked the four rows at 25 widths from 320px to
+1440px, including 559, 560 and 561px. The existing stacked and inline layouts
+kept the dates clear of the text, with no horizontal overflow. Checked both
+About pages and the Storybook experience list. The new role has no disclosure
+until there are details to show.
