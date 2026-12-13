@@ -146,11 +146,12 @@ test('the illustrated menu reaches an inner page and returns home', async ({ pag
   const menu = page.getByRole('navigation', { name: 'Main', exact: true });
   await menu.getByRole('link', { name: 'Series' }).click();
   await expect(page).toHaveURL(/\/series\/$/);
-  const header = page.getByRole('banner');
+  const header = page.locator('.archive .the-top');
   await expect(header).toBeVisible();
   await header.locator('a[href="/"]').click();
   await expect(cat).toBeVisible();
   await expect(cat).toHaveAttribute('aria-expanded', 'false');
+  await expect(header).toHaveCount(0);
   await expect(page.getByRole('banner')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

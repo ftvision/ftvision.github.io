@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import { education, socialLinks, workExperience, xHandle } from '@/components/about/aboutData';
 import { SITE_AUTHOR } from '@/lib/constants';
+import { digestCaption } from '@/lib/digest-captions';
 import { getRecentEssays } from '@/lib/essays';
 import { localizePathname, type Language } from '@/lib/i18n/language';
 import { translate } from '@/lib/i18n/translations';
@@ -46,13 +47,6 @@ function PaperLink({ href, children, label }: { href: string; children: string; 
   );
 }
 
-// These are topic captions for the two original Chinese issues. New issues
-// can use their own titles without requiring another homepage edit.
-const issueCaptions = new Map([
-  ['digest-017', { en: '017 · Clang & text editors', zh: '017 · Clang 与文本编辑器' }],
-  ['digest-016', { en: '016 · DALL·E & Rust', zh: '016 · DALL·E 与 Rust' }],
-]);
-
 const lists = {
   essays: { id: 'latest', title: 'home.writing', path: '/essays/' },
   series: { id: 'series', title: 'nav.series', path: '/series/' },
@@ -86,7 +80,8 @@ function ReadingList({
         {items.map(({ slug, title, date }) => {
           const published = new Date(date);
           const year = String(published.getUTCFullYear());
-          const caption = digest ? issueCaptions.get(slug)?.[language] : undefined;
+          const issue = digest ? digestCaption(slug, language) : null;
+          const caption = issue && `${issue.issue} · ${issue.topic}`;
           const label = caption
             ? translate(language, 'periodic.type.digest') + ' ' + caption
             : title;

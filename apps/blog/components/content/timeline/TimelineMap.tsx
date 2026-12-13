@@ -31,13 +31,23 @@ export function TimelineMap<T extends TimelineItem>({
   subtitle,
   renderTooltip,
   tableColumns,
-  hero = false,
+  hero: heroRequested = false,
+  seriesLanguage,
   defaultView = 'map',
   className,
 }: TimelineMapProps<T>) {
+  // The reader centers its own chart. Only a standalone hero needs to
+  // calculate a full-viewport offset on every resize.
+  const hero = heroRequested && !seriesLanguage;
+  const zh = seriesLanguage === 'zh';
   const [view, setView] = React.useState<ViewMode>(defaultView);
   const [selectedCategory, setSelectedCategory] = React.useState<string | null>(null);
   const [selectedPeriod, setSelectedPeriod] = React.useState<string | null>(null);
+  const filtered = !!(selectedPeriod || selectedCategory);
+  function clearFilters() {
+    setSelectedCategory(null);
+    setSelectedPeriod(null);
+  }
 
   // Hero mode: use JS to calculate exact offset for full-width breakout
   const heroRef = React.useRef<HTMLDivElement>(null);
@@ -114,9 +124,9 @@ export function TimelineMap<T extends TimelineItem>({
       style={hero ? { marginLeft: heroOffset } : undefined}
     >
       {/* Header with view toggle */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <div className="timeline-header mb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          {title && (
+          {title && !seriesLanguage && (
             <h2 className="text-xl font-semibold text-figure-primary">{title}</h2>
           )}
           {subtitle && (
@@ -125,7 +135,7 @@ export function TimelineMap<T extends TimelineItem>({
         </div>
 
         {/* View toggle */}
-        <div className="flex rounded-md border border-border">
+        <div className="timeline-modes flex rounded-md border border-border">
           <button
             type="button"
             onClick={() => setView('map')}
@@ -137,7 +147,7 @@ export function TimelineMap<T extends TimelineItem>({
             )}
             aria-pressed={view === 'map'}
           >
-            Subway Map
+            {zh ? '图谱' : seriesLanguage ? 'Map' : 'Subway Map'}
           </button>
           <button
             type="button"
@@ -150,7 +160,7 @@ export function TimelineMap<T extends TimelineItem>({
             )}
             aria-pressed={view === 'table'}
           >
-            Table
+            {zh ? '表格' : 'Table'}
           </button>
         </div>
       </div>
@@ -158,8 +168,9 @@ export function TimelineMap<T extends TimelineItem>({
       {/* Content */}
       {view === 'map' ? (
         <div className={cn('overflow-x-auto', !hero && '-mx-4 px-4 md:mx-0 md:px-0')}>
-          <div className="min-w-[700px] md:min-w-0">
+          <div className="timeline-canvas min-w-[700px] md:min-w-0">
             <TimelineSubwayMap
+              seriesLanguage={seriesLanguage}
               items={filteredItems}
               getCategory={getCategory}
               getPeriod={(item) => getPeriod(item.year)}
@@ -178,50 +189,72 @@ export function TimelineMap<T extends TimelineItem>({
             />
           </div>
           {/* Scroll hint on mobile */}
-          <p className="mt-2 text-center text-xs text-figure-muted md:hidden">
-            Scroll horizontally to explore the map
+          <p className="timeline-hint mt-2 text-center text-xs text-figure-muted md:hidden">
+            {zh ? '左右滑动查看图谱' : 'Scroll horizontally to explore the map'}
           </p>
         </div>
       ) : (
         <TimelineTable
-          items={items}
+          seriesLanguage={seriesLanguage}
+          items={filteredItems}
           getCategory={getCategory}
           categories={categories}
           filterCategory={selectedCategory}
           filterPeriod={selectedPeriod}
+          onClearFilters={seriesLanguage && filtered ? clearFilters : undefined}
           columns={tableColumns}
         />
       )}
 
       {/* Stats */}
-      <div className="mt-6 border-t border-border pt-4">
-        <div className="flex flex-wrap gap-6 text-sm text-figure-secondary">
-          <div>
-            <span className="font-medium text-figure-primary">
-              {filteredItems.length}
-            </span>{' '}
-            items shown
+      {seriesLanguage ? (
+        view === 'map' && (
+          <div className="timeline-stats" role="status">
+            <span>
+              {zh ? `${filteredItems.length} 篇论文` : `${filteredItems.length} ${filteredItems.length === 1 ? 'paper' : 'papers'}`}
+            </span>
+            {filtered ? (
+              <button type="button" onClick={clearFilters}>
+                {zh ? '清除筛选' : 'Clear filters'}
+              </button>
+            ) : (
+              <>
+                <span>{zh ? `${categories.length} 个主题` : `${categories.length} topics`}</span>
+                {yearRange && <span>{yearRange.min} – {yearRange.max}</span>}
+              </>
+            )}
           </div>
-          <div>
-            <span className="font-medium text-figure-primary">
-              {categories.length}
-            </span>{' '}
-            categories
-          </div>
-          {yearRange && (
+        )
+      ) : (
+        <div className="mt-6 border-t border-border pt-4">
+          <div className="flex flex-wrap gap-6 text-sm text-figure-secondary">
             <div>
-              Spanning{' '}
               <span className="font-medium text-figure-primary">
-                {yearRange.min}
-              </span>
-              {' - '}
-              <span className="font-medium text-figure-primary">
-                {yearRange.max}
-              </span>
+                {filteredItems.length}
+              </span>{' '}
+              items shown
             </div>
-          )}
+            <div>
+              <span className="font-medium text-figure-primary">
+                {categories.length}
+              </span>{' '}
+              categories
+            </div>
+            {yearRange && (
+              <div>
+                Spanning{' '}
+                <span className="font-medium text-figure-primary">
+                  {yearRange.min}
+                </span>
+                {' - '}
+                <span className="font-medium text-figure-primary">
+                  {yearRange.max}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

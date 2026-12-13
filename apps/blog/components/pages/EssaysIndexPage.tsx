@@ -1,3 +1,4 @@
+import { InkArchiveHeader } from '@/components/essay/ink/InkArchiveHeader';
 import { InkIcon } from '@/components/essay/ink/InkIcon';
 import { essayArchive, essayPath } from '@/lib/ink-essays';
 import type { Language } from '@/types/content';
@@ -16,20 +17,7 @@ export function EssaysIndexPage({ language = 'en' }: EssaysIndexPageProps) {
 
   return (
     <div className="archive">
-      <header className="the-top">
-        <a className="home-link" href={zh ? '/zh/' : '/'}>
-          Feitong Yang
-        </a>
-        <h1 className="type-display">{zh ? '文章' : 'Essays'}</h1>
-        <a
-          className="page-lang tool"
-          href={zh ? '/essays/' : '/zh/essays/'}
-          hrefLang={zh ? 'en' : 'zh'}
-          aria-label={zh ? 'English · Essays' : '中文 · 文章'}
-        >
-          <InkIcon name="translate" />
-        </a>
-      </header>
+      <InkArchiveHeader language={language} section="essays" />
       {Array.from(essayArchive(language), ([year, rows]) => (
         <section className="years" key={year}>
           <h2 className="type-h2">{year}</h2>

@@ -1469,6 +1469,36 @@ paired reading lists and a language icon beside the author’s name.
   visibility transitions on the menu and links fixed first-open keyboard
   focus when the global reduced-motion style was in effect.
 
+## Series, Digest and About preview — 2026-12-12
+
+This local pass supersedes the separate archive headers, card lists and full
+site navigation on these routes. It reuses the Essays page width, language
+switch, reading menu and closing drawing. Series sketches and the Digest
+issue column are specific to those lists. No global scale change.
+
+- Checked both languages on the three indexes at 41 widths from 320px to
+  1440px, including 363–365, 419–421, 489–491, 569–571, 699–701, 894–896,
+  992–994, 1099–1101, 1229–1231 and 1239–1241px. Checked the 6 published
+  Series URLs and 17 Digest originals at 320, 390, 768 and 1440px. All 338
+  layouts fit the viewport with no title/date collisions. Checked About with
+  disclosures open and both new Storybook examples with a keyboard or mouse.
+- The first pass let a global Chinese font selector override the title font.
+  List links now inherit their row's serif family, including those marked with
+  the original language. Confirmed Source Serif 4 loaded. At 1440px the
+  archive heading is 18px/500, Series links 16px/400, Digest links 15px/400
+  and dates 12px/400. The Chinese reader keeps 14px/28px, 1.5px tracking,
+  15.5px entry headings and a 560px column.
+- Replaced the narrow table's offscreen titles with stacked citations.
+  Checked the two bilingual maps and tables at 15 widths. Checked focus,
+  decade and subject filters, search, sorting and pagination at 390px and
+  1440px. The final table also clears a map filter without a round trip.
+- Matched all 188 Digest entry URLs in source order and the display dates
+  against the original files in the Los Angeles time zone. English captions
+  link to the Chinese originals. No draft links surfaced in the 29 pages.
+  Checked the language links, return navigation, keyboard focus, sketch
+  hover, reduced motion and script-free issue redirect. No browser errors
+  appeared in the local Chromium pass. External requests were stubbed.
+
 ## About — illustrated failure archive, 2026-12-12
 
 The letter view replaces the three long groups of failed applications in
@@ -1485,6 +1515,43 @@ by touch. Checked keyboard navigation, hover groups, the bilingual Cursor
 essay destinations, both About stories, reduced motion and print. The ink
 arrow follows the flap and the emerging paper. No result link movement
 appeared in six samples during the first 540ms. All 29 browser tests passed.
+
+## About — playable lab notes, 2026-12-12
+
+Supersedes the expandable CV in the first About pass. The homepage keeps
+its four job summaries. The bilingual About pages now pair the letters
+with four playable studies and retain LinkedIn and Google Scholar. The
+detailed data remains in the repository. With scripting disabled, the
+letters still open and the games have a short academic introduction.
+
+- The four original activities draw on the 2012 perception paper, 2014
+  poster, 2016 teaching and visual search paper, and 2018 talk. They do
+  not claim to recreate the original experiments. Responses stay local.
+- Checked the initial and answered states of all four activities at 27
+  widths from 320 to 1440px in both languages (432 layouts). Tested touch
+  counting, line equality, fish distractor and retry, spatial recall, a
+  keyboard placement and replay. Switching studies during the timed dot
+  does not alter the next activity. Checked normal and reduced motion.
+- In the first pass the response could land below the fold. It now
+  scrolls into view only when needed. The four results were visible at
+  390px and 1440px. Reran the letter checks, Storybook in both languages,
+  TypeScript, lint, 181 unit tests, 31 browser tests and the static build.
+
+## About — My past life as a researcher, 2026-12-12
+
+The bilingual About page now tells the research story in three paragraphs.
+It links the perceptual learning paper and the Hopkins dissertation, then
+covers the Waldrop fellowship, teaching assistantships and the winter course.
+The four sketches are optional games. None opens until the reader chooses
+one. The research story works without JavaScript and remains in print.
+
+Checked desktop and narrow Chinese and English views, all 432 game layouts,
+keyboard focus on Escape, closing, replay, timer interruption and reading
+without scripting. The static build, targeted lint and 181 unit tests passed.
+One map keyboard test ran before the reader was ready. A parallel run also
+hit a client error on the Python preview server. With the readiness check,
+the same export on the Node test server passed ten map checks followed by
+all 31 browser tests.
 
 ## About — short research bio, 2026-12-13
 

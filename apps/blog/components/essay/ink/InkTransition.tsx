@@ -10,7 +10,7 @@ const transition = String.raw`
   const { signal } = controller;
   document.currentScript.turnController = controller;
   const root = document.documentElement;
-  const list = path => /^\/(?:zh\/)?essays\/?$/.test(path);
+  const list = path => /^\/(?:zh\/)?(?:essays|series|periodics)\/?$/.test(path);
   const onList = list(location.pathname);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const moving = () => !reduced.matches && !document.querySelector('.ink-reader.still') &&

@@ -60,7 +60,11 @@ export function TimelineNode<T extends TimelineItem>({
       {/* Main node circle */}
       <circle
         r={radius}
-        style={{ fill: 'var(--color-bg-primary)', stroke: color, strokeWidth: 3 }}
+        style={{
+          fill: 'var(--color-bg-primary)',
+          stroke: color,
+          strokeWidth: 'var(--timeline-ring-width, 3)',
+        }}
         className="transition-all duration-150"
       />
       {/* Center dot */}

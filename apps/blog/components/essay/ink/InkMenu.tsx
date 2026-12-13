@@ -9,10 +9,11 @@ type Props = {
   lang: Language;
   index: string;
   translation: string | null;
-  children: ReactNode;
+  indexLabel?: string;
+  children?: ReactNode;
 };
 
-export function InkMenu({ lang, index, translation, children }: Props) {
+export function InkMenu({ lang, index, translation, children, indexLabel }: Props) {
   const rail = useRef<HTMLElement>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -62,8 +63,8 @@ export function InkMenu({ lang, index, translation, children }: Props) {
             className="tool"
             hidden
             href={index}
-            data-hint={zh ? '文章' : 'Essays'}
-            aria-label={zh ? '所有文章' : 'All essays'}
+            data-hint={indexLabel ?? (zh ? '文章' : 'Essays')}
+            aria-label={indexLabel ?? (zh ? '所有文章' : 'All essays')}
           >
             <InkIcon name="library" />
           </a>

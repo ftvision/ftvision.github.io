@@ -1,0 +1,97 @@
+/* 清墨 / Essays. This is also the default scale read by the A panel.
+   Only literal numbers and px values for the adjustable type properties. */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, "PingFang SC", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  --body: var(--serif);
+  --paper: #fff;
+  --ink: #252626;
+  --title: #171818;
+  --secondary-title: #494d4a;
+  --grey: #737574;
+  --rule: #eeefee;
+  --pencil: #c68152;
+  --measure: 560px;
+  --ui-size: 14.5px;
+  --essay-size: 14.5px;
+  --essay-lead: 1.99;
+  --essay-gap: 20px;
+  --essay-width: var(--measure);
+  --essay-step: .75px;
+  --essay-tracking: 0px;
+  --subheading-step: .25px;
+  --title-min: 18px;
+  --title-step: 2.5px;
+  --title-top: clamp(48px, 9.5vh, 104px);
+  --title-gap: 23px;
+  --heading-lead: 1.55;
+  --heading-before: 50px;
+  --heading-after: 23px;
+  --subheading-before: 32px;
+  --subheading-after: 14px;
+  --heading-line: linear-gradient(90deg, transparent 11px, #ebedeb 12px, #f3f4f3 min(14em, 72%), transparent min(23em, 100%));
+  --gutter: clamp(22px, 5vw, 32px);
+  --meta-size: 12.5px;
+  --note-size: 13.5px;
+  --list-size: 15px;
+  --list-lead: 1.65;
+
+  /* Manual overrides live on these aliases, never on the defaults. */
+  --size: var(--essay-size);
+  --lead: var(--essay-lead);
+  --gap: var(--essay-gap);
+  --width: var(--essay-width);
+  --tracking: var(--essay-tracking);
+  --step: var(--essay-step);
+  --heading: calc(var(--size) + var(--step));
+  --display: max(var(--title-min), var(--size) + var(--title-step), var(--heading) + .75px);
+  --subheading: calc(var(--size) + var(--subheading-step));
+}
+:root:lang(zh) {
+  --song: "Source Serif 4 Mixed", Georgia, "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  --noto: "Source Serif 4 Mixed", "Noto Serif SC", "Songti SC", serif;
+  --fang: "Source Serif 4 Mixed", STFangsong, FangSong, "Songti SC", serif;
+  --kai: "Source Serif 4 Mixed", "Kaiti SC", STKaiti, KaiTi, "Songti SC", serif;
+  --body: var(--song);
+  --essay-size: 14px;
+  --essay-lead: 2;
+  --essay-tracking: 1.5px;
+  --essay-gap: 22px;
+  --essay-step: 1.5px;
+  --subheading-step: .5px;
+  --heading-before: 46px;
+  --heading-after: 19px;
+}
+:root:lang(zh)[data-face=noto] { --body: var(--noto) }
+:root:lang(zh)[data-face=fang] { --body: var(--fang) }
+:root:lang(zh)[data-face=kai] { --body: var(--kai) }
+:root[data-face=sans] {
+  --body: var(--sans);
+  --essay-tracking: -.1px;
+  --essay-size: 14.75px;
+  --essay-lead: 1.66;
+  --essay-gap: 21px;
+  --essay-width: 550px;
+}
+:root[data-face=sans]:lang(zh) {
+  --essay-tracking: 0px;
+  --essay-size: 15px;
+  --essay-lead: 1.8;
+  --essay-gap: 19px;
+}
+@media (max-width: 1099px) {
+  :root { --title-top: clamp(26px, 5.2svh, 58px) }
+}
+@media (max-width: 570px) {
+  :root {
+    --title-min: 17.5px;
+    --title-step: 2px;
+  }
+  :root, :root:lang(zh) {
+    --heading-before: 42px;
+    --heading-after: 18px;
+  }
+}
+@media (max-width: 364px) {
+  :root { --gutter: 17px }
+}

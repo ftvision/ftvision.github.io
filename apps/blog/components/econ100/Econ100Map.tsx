@@ -23,6 +23,21 @@ const categories: TimelineCategory[] = ECON_LINES.map((line) => ({
   color: line.color,
 }));
 
+const topicLabels: Record<(typeof ECON_LINES)[number]["id"], string> = {
+  "io": "产业组织",
+  "development": "发展经济学",
+  "labor": "劳动与不平等",
+  "public-health": "公共与健康经济学",
+  "macro-growth": "宏观与增长",
+  "trade-urban": "贸易与城市",
+  "information": "信息与行为",
+  "political-economy": "政治经济学",
+};
+const chineseCategories: TimelineCategory[] = ECON_LINES.map((line) => ({
+  ...line,
+  name: topicLabels[line.id],
+}));
+
 /**
  * Convert Econ100 decades to TimelinePeriod format
  */
@@ -42,6 +57,7 @@ function getEcon100Columns(
     name: string;
     resolvedColor: string;
   }>,
+  zh: boolean,
 ): TimelineTableColumn<EconPaper>[] {
   return [
     {
@@ -52,7 +68,7 @@ function getEcon100Columns(
     },
     {
       key: "year",
-      header: "Year",
+      header: zh ? "年份" : "Year",
       sortable: true,
       render: (paper) => (
         <span className="text-figure-secondary">{paper.year}</span>
@@ -60,7 +76,7 @@ function getEcon100Columns(
     },
     {
       key: "authors",
-      header: "Author",
+      header: zh ? "作者" : "Author",
       sortable: true,
       sortKey: (paper) => paper.firstAuthor,
       render: (paper) => (
@@ -69,7 +85,7 @@ function getEcon100Columns(
     },
     {
       key: "title",
-      header: "Title",
+      header: zh ? "标题" : "Title",
       sortable: false,
       render: (paper) => (
         <div className="max-w-md">
@@ -93,7 +109,7 @@ function getEcon100Columns(
     },
     {
       key: "topic",
-      header: "Topic",
+      header: zh ? "主题" : "Topic",
       sortable: true,
       sortKey: (paper) => paper.topic,
       render: (paper) => {
@@ -161,21 +177,24 @@ function renderPaperTooltip(paper: EconPaper): React.ReactNode {
  * Set `hero={true}` to break out of the content column and span full viewport width.
  */
 export function Econ100Map({
+  lang,
   className,
   defaultView = "map",
   hero = false,
 }: Econ100MapProps) {
+  const zh = lang === "zh";
+  const topics = zh ? chineseCategories : categories;
   const resolvedCategories = React.useMemo(() => {
-    return categories.map((cat, index) => ({
+    return topics.map((cat, index) => ({
       id: cat.id,
       name: cat.name,
       resolvedColor: cat.color ?? `var(--color-data-${(index % 6) + 1})`,
     }));
-  }, []);
+  }, [topics]);
 
   const tableColumns = React.useMemo(
-    () => getEcon100Columns(resolvedCategories),
-    [resolvedCategories],
+    () => getEcon100Columns(resolvedCategories, zh),
+    [resolvedCategories, zh],
   );
 
   const items = ECON_100_PAPERS.map((paper) => ({
@@ -188,10 +207,11 @@ export function Econ100Map({
     <TimelineMap
       items={items}
       getCategory={(paper) => paper.topic}
-      categories={categories}
+      categories={topics}
+      seriesLanguage={lang}
       periods={periods}
-      title="~100 Economics Papers"
-      subtitle="Curated by Nicholas Decker (@captgouda24)"
+      title={zh ? "约 100 篇经济学论文" : "~100 Economics Papers"}
+      subtitle={zh ? "Nicholas Decker（@captgouda24）编选" : "Curated by Nicholas Decker (@captgouda24)"}
       renderTooltip={renderPaperTooltip}
       tableColumns={tableColumns}
       defaultView={defaultView}
