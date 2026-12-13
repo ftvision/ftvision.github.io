@@ -129,7 +129,7 @@ test.describe('Blog: Content Components', () => {
       const marginRight = await noteContent.evaluate((el) =>
         window.getComputedStyle(el).marginRight
       );
-      expect(marginRight).toBe('-320px');
+      expect(marginRight).toBe('-250px');
 
       // Verify it's visible (opacity should be 1 on desktop)
       const opacity = await noteContent.evaluate((el) =>
@@ -281,7 +281,7 @@ test.describe('Blog: Content Components', () => {
       const marginRight = await marginnoteContent.evaluate((el) =>
         window.getComputedStyle(el).marginRight
       );
-      expect(marginRight).toBe('-320px');
+      expect(marginRight).toBe('-250px');
 
       // Verify it's visible (opacity should be 1 on desktop)
       const opacity = await marginnoteContent.evaluate((el) =>
