@@ -343,6 +343,8 @@ test.describe('Blog: Essay Components', () => {
   });
 
   test.describe('EssayLayout Table of Contents', () => {
+    const tocSelector = 'aside nav[aria-label="目录"]';
+
     test('ToC is hidden on mobile/tablet viewports', async ({ page }) => {
       // Test mobile viewport
       await page.setViewportSize({ width: 375, height: 667 });
@@ -354,8 +356,9 @@ test.describe('Blog: Essay Components', () => {
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
       // ToC nav should not be visible on mobile
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
-      await expect(tocNav).not.toBeVisible();
+      const tocNav = page.locator(tocSelector);
+      await expect(tocNav).toHaveCount(1);
+      await expect(tocNav).toBeHidden();
     });
 
     test('ToC is hidden on tablet viewport (1024px)', async ({ page }) => {
@@ -369,8 +372,9 @@ test.describe('Blog: Essay Components', () => {
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
       // ToC nav should not be visible on tablet
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
-      await expect(tocNav).not.toBeVisible();
+      const tocNav = page.locator(tocSelector);
+      await expect(tocNav).toHaveCount(1);
+      await expect(tocNav).toBeHidden();
     });
 
     test('ToC is visible on desktop viewport (xl: 1280px+)', async ({ page }) => {
@@ -384,7 +388,7 @@ test.describe('Blog: Essay Components', () => {
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
       // ToC nav should be visible on desktop
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
       await expect(tocNav).toBeVisible();
     });
 
@@ -397,7 +401,7 @@ test.describe('Blog: Essay Components', () => {
 
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
 
       // Verify all ToC items are present
       await expect(tocNav.getByText('Introduction')).toBeVisible();
@@ -419,7 +423,7 @@ test.describe('Blog: Essay Components', () => {
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
       // Get bounding boxes of ToC and content
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
       const essayHeader = page.locator('.essay-header-container');
 
       const tocBox = await tocNav.boundingBox();
@@ -462,7 +466,7 @@ test.describe('Blog: Essay Components', () => {
 
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
 
       // Verify ToC has sticky positioning
       const position = await tocNav.evaluate((el) =>
@@ -480,24 +484,13 @@ test.describe('Blog: Essay Components', () => {
 
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
 
-      // h2 items should not have left padding (or have pl-0)
-      const h2Button = tocNav.getByText('Introduction');
-      const h2PaddingLeft = await h2Button.evaluate((el) =>
-        window.getComputedStyle(el).paddingLeft
-      );
-
-      // h3 items should have left padding (pl-3 = 0.75rem = 12px)
-      const h3Button = tocNav.getByText('Parallel Processing');
-      const h3PaddingLeft = await h3Button.evaluate((el) =>
-        window.getComputedStyle(el).paddingLeft
-      );
-
-      // h3 should have more padding than h2
-      const h2Padding = parseFloat(h2PaddingLeft);
-      const h3Padding = parseFloat(h3PaddingLeft);
-      expect(h3Padding).toBeGreaterThan(h2Padding);
+      // The links carry indentation. Their inner text spans do not.
+      const topLevel = tocNav.getByRole('link', { name: 'Introduction' });
+      const nested = tocNav.getByRole('link', { name: 'Parallel Processing' });
+      const padding = (el: Element) => parseFloat(getComputedStyle(el).paddingLeft);
+      expect(await nested.evaluate(padding)).toBeGreaterThan(await topLevel.evaluate(padding));
     });
 
     test('clicking ToC item scrolls to heading', async ({ page }) => {
@@ -513,7 +506,7 @@ test.describe('Blog: Essay Components', () => {
       const initialScroll = await page.evaluate(() => window.scrollY);
 
       // Click on "Conclusion" in ToC
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
+      const tocNav = page.locator(tocSelector);
       await tocNav.getByText('Conclusion').click();
 
       // Wait for smooth scroll to complete
@@ -533,13 +526,7 @@ test.describe('Blog: Essay Components', () => {
 
       await page.waitForSelector('.essay-layout', { timeout: 10000 });
 
-      // ToC nav should not exist when no toc prop is provided
-      const tocNav = page.locator('nav[aria-label="Table of contents"]');
-      const tocContent = page.locator('nav[aria-label="Table of contents"] ul');
-
-      // The nav element might exist but be empty
-      const itemCount = await tocContent.locator('li').count();
-      expect(itemCount).toBe(0);
+      await expect(page.locator('.essay-layout-wrapper aside nav')).toHaveCount(0);
     });
   });
 });

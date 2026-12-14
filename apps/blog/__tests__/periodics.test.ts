@@ -9,7 +9,6 @@ import {
   getPeriodicTranslation,
   getPeriodicSlugsByLanguage,
 } from '@/lib/periodics';
-import type { PeriodicMeta } from '@/types/content';
 
 // Mock the fs module
 vi.mock('fs', async (importOriginal) => {

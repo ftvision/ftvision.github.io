@@ -10,7 +10,6 @@ import {
   getTranslation,
   getEssaySlugsByLanguage,
 } from '@/lib/essays';
-import type { EssayMeta } from '@/types/content';
 
 // Mock the fs module
 vi.mock('fs', async (importOriginal) => {

@@ -6,7 +6,6 @@
   "nav.home": "首页",
 
   "site.name": "思算",
-  "site.tagline": "关于技术、AI、产品和职业的思考",
 
   "type.guide": "指南",
   "type.deep-dive": "深度分析",
@@ -70,11 +69,7 @@
   "home.work": "工作",
   "home.education": "教育",
   "home.elsewhere": "在别处",
-  "home.recentEssays": "最近文章",
-  "home.viewAll": "查看全部文章",
-  "home.browseAll": "浏览全部文章",
 
-  "about.title": "关于",
   "about.research.timeline": "研究经历时间线",
   "about.research.perception": "知觉学习",
   "about.research.perception.detail": "在北大，我研究的是在一种视觉任务上练出的本领，换个任务还能不能用得上。",
@@ -87,10 +82,7 @@
   "about.research.spatial": "空间表征",
   "about.research.spatial.detail": "我在霍普金斯的博士论文研究的是视觉系统如何表征物体在空间中的位置。",
   "about.research.phd": "博士",
-  "about.readEssays": "阅读我的文章",
 
-  "essays.matchingFilters": "符合筛选条件",
-  "essays.emptyFiltered": "没有符合筛选条件的文章。请尝试调整筛选条件。",
   "essays.read": "阅读《{title}》",
   "essays.listLabel": "文章列表",
 

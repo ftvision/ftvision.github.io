@@ -65,7 +65,6 @@ const Tooltip: React.FC<TooltipProps> = ({
   arrow = true,
 }) => {
   const [isOpen, setIsOpen] = React.useState(false);
-  const [position, setPosition] = React.useState({ x: 0, y: 0 });
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>();
   const triggerRef = React.useRef<HTMLElement>(null);
   const tooltipRef = React.useRef<HTMLDivElement>(null);

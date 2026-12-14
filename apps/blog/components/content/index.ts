@@ -19,9 +19,6 @@ export type { MarginnoteProps } from './Marginnote';
 export { Reference } from './Reference';
 export type { ReferenceProps } from './Reference';
 
-export { LocalSource } from './LocalSource';
-export type { LocalSourceProps } from './LocalSource';
-
 export { References } from './References';
 export type { ReferencesProps } from './References';
 
@@ -58,9 +55,6 @@ export { XEmbed } from './XEmbed';
 
 export { YouTube } from './YouTube';
 export type { YouTubeProps } from './YouTube';
-
-// Media components
-export { ZoomableImage } from './ZoomableImage';
 
 // Timeline components
 export {

@@ -73,7 +73,6 @@ const Modal: React.FC<ModalProps> = ({
   open = false,
   onOpenChange,
   children,
-  closeOnOverlayClick = true,
   closeOnEscape = true,
 }) => {
   const handleOpenChange = React.useCallback(
