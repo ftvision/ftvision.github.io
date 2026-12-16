@@ -119,7 +119,3 @@ export function ModeToggle({ className }: ModeToggleProps) {
     </Dropdown>
   );
 }
-
-// Keep ThemeToggle as an alias for backwards compatibility
-export { ModeToggle as ThemeToggle };
-export type { ModeToggleProps as ThemeToggleProps };

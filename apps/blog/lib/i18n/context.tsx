@@ -144,18 +144,3 @@ export function useLanguageMounted(): boolean {
   }, []);
   return mounted;
 }
-
-/**
- * Hook to sync language with URL path
- * Use in client components that need to react to URL changes
- */
-export function useLanguageFromPath(pathname: string): void {
-  const { setLanguage, language } = useLanguage();
-
-  React.useEffect(() => {
-    const pathLanguage = getLanguageFromPath(pathname);
-    if (pathLanguage !== language) {
-      setLanguage(pathLanguage);
-    }
-  }, [pathname, language, setLanguage]);
-}

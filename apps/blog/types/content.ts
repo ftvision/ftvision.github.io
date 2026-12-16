@@ -112,8 +112,6 @@ export interface TocItem {
 export interface Essay extends EssayMeta {
   /** Raw MDX content */
   content: string;
-  /** Table of contents extracted from headings */
-  toc: TocItem[];
 }
 
 // ============================================================================
@@ -158,16 +156,6 @@ export interface PeriodicMeta {
 export interface Periodic extends PeriodicMeta {
   /** Raw MDX content */
   content: string;
-  /** Table of contents extracted from headings */
-  toc: TocItem[];
-}
-
-/**
- * Periodic with compiled MDX source (for rendering)
- */
-export interface CompiledPeriodic extends PeriodicMeta {
-  /** Compiled MDX source for next-mdx-remote */
-  mdxSource: MDXCompiledSource;
 }
 
 /**
@@ -229,16 +217,6 @@ export interface SeriesMeta {
 export interface Series extends SeriesMeta {
   /** Raw MDX content */
   content: string;
-  /** Table of contents extracted from headings */
-  toc: TocItem[];
-}
-
-/**
- * Series with compiled MDX source (for rendering)
- */
-export interface CompiledSeries extends SeriesMeta {
-  /** Compiled MDX source for next-mdx-remote */
-  mdxSource: MDXCompiledSource;
 }
 
 /**
@@ -256,23 +234,6 @@ export interface SeriesFrontmatter {
   itemCount?: number;
   translationOf?: string;
   image?: string;
-}
-
-/**
- * Essay with compiled MDX source (for rendering)
- */
-export interface CompiledEssay extends EssayMeta {
-  /** Compiled MDX source for next-mdx-remote */
-  mdxSource: MDXCompiledSource;
-}
-
-/**
- * Type for compiled MDX source from next-mdx-remote
- */
-export interface MDXCompiledSource {
-  compiledSource: string;
-  scope?: Record<string, unknown>;
-  frontmatter?: Record<string, unknown>;
 }
 
 /**

@@ -130,11 +130,6 @@ export const ESSAY_TYPES = Object.keys(ESSAY_TYPE_LABELS) as EssayType[];
 export const TOPICS = Object.keys(TOPIC_LABELS) as Topic[];
 
 /**
- * All periodic types for iteration
- */
-export const PERIODIC_TYPES = Object.keys(PERIODIC_TYPE_LABELS) as PeriodicType[];
-
-/**
  * All series categories for iteration
  */
 export const SERIES_CATEGORIES = Object.keys(SERIES_CATEGORY_LABELS) as SeriesCategory[];
@@ -175,22 +170,8 @@ export function getPeriodicTypeLabel(type: PeriodicType, language: Language = 'e
 }
 
 /**
- * Get all periodic type labels for a language
- */
-export function getPeriodicTypeLabels(language: Language = 'en'): Record<PeriodicType, string> {
-  return language === 'zh' ? PERIODIC_TYPE_LABELS_ZH : PERIODIC_TYPE_LABELS;
-}
-
-/**
  * Helper to get series category label
  */
 export function getSeriesCategoryLabel(category: SeriesCategory, language: Language = 'en'): string {
   return language === 'zh' ? SERIES_CATEGORY_LABELS_ZH[category] : SERIES_CATEGORY_LABELS[category];
-}
-
-/**
- * Get all series category labels for a language
- */
-export function getSeriesCategoryLabels(language: Language = 'en'): Record<SeriesCategory, string> {
-  return language === 'zh' ? SERIES_CATEGORY_LABELS_ZH : SERIES_CATEGORY_LABELS;
 }

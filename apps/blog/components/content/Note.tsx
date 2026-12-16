@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@/lib/utils';
-import { useNotesOptional } from './NoteContext';
+import { useNoteNumber } from './NoteContext';
 
 export interface NoteProps {
   /** Unique identifier for this note */
@@ -19,10 +19,6 @@ export interface NoteProps {
  * - Desktop (>=1024px): Displays in right margin, aligned with reference
  * - Mobile (<1024px): Expandable inline element
  *
- * Uses a label/checkbox pattern for mobile toggle (CSS-only, no JS needed for basic toggle).
- * Desktop uses absolute positioning relative to the parent paragraph to place
- * notes in the margin column.
- *
  * Usage in MDX:
  * ```mdx
  * The transformer architecture changed everything.<Note>This refers to the
@@ -30,19 +26,10 @@ export interface NoteProps {
  * ```
  */
 export function Note({ id, children, className }: NoteProps) {
-  const notesContext = useNotesOptional();
   const [isExpanded, setIsExpanded] = React.useState(false);
   const generatedId = React.useId();
   const noteId = id || generatedId;
-
-  // Get note number from context, or use a fallback
-  const noteNumber = React.useMemo(() => {
-    if (notesContext) {
-      return notesContext.registerNote(noteId, children);
-    }
-    // Fallback when used outside provider (e.g., in stories)
-    return 1;
-  }, [notesContext, noteId, children]);
+  const noteNumber = useNoteNumber(noteId);
 
   const toggleExpanded = () => setIsExpanded(!isExpanded);
 

@@ -198,16 +198,14 @@ test.describe('Blog: Editorial Components', () => {
       await expect(card).toBeVisible();
     });
 
-    test('featured card has accent left border', async ({ page }) => {
+    test('featured card uses a tinted background with no left stripe', async ({ page }) => {
       await page.goto(
         '/iframe.html?id=blog-editorial-featuredcard--default&viewMode=story'
       );
 
-      await page.waitForTimeout(300);
-
       const card = page.locator('.featured-card');
-      await expect(card).toHaveClass(/border-l-4/);
-      await expect(card).toHaveClass(/border-accent-primary/);
+      await expect(card).toHaveClass(/bg-ground-secondary\/40/);
+      await expect(card).toHaveCSS('border-left-width', '0px');
     });
 
     test('featured card displays title as link', async ({ page }) => {

@@ -17,7 +17,6 @@ import {
   type Topic,
   type Language,
 } from '@/types/content';
-import { extractHeadings } from './mdx';
 
 /** Directory where series MDX files are stored */
 const SERIES_DIRECTORY = path.join(process.cwd(), 'content', 'series');
@@ -135,14 +134,12 @@ function readSeriesFile(slug: string): Series | null {
   try {
     const frontmatter = validateSeriesFrontmatter(data);
     const stats = readingTime(content);
-    const toc = extractHeadings(content, { minLevel: 2, maxLevel: 3 });
 
     return {
       slug,
       ...frontmatter,
       content,
       readingTime: Math.ceil(stats.minutes),
-      toc,
     };
   } catch (error) {
     console.error(`Error parsing series ${slug}:`, error);
@@ -200,16 +197,6 @@ export function getSeriesByTopic(
   options: GetSeriesOptions = {}
 ): SeriesMeta[] {
   return getAllSeries(options).filter((series) => series.topics.includes(topic));
-}
-
-/**
- * Get recent series (for home page)
- */
-export function getRecentSeries(
-  count: number = 5,
-  options: GetSeriesOptions = {}
-): SeriesMeta[] {
-  return getAllSeries(options).slice(0, count);
 }
 
 /**

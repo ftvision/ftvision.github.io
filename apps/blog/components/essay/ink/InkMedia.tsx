@@ -1,10 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { YouTubeProps } from '@/components/content/YouTube';
 import { XEmbed } from '@/components/content/XEmbed';
 
-export function InkVideo({ id, title, start, zh }: YouTubeProps & { zh: boolean }) {
+interface InkVideoProps {
+  id: string;
+  title: string;
+  start?: number;
+  zh: boolean;
+}
+
+export function InkVideo({ id, title, start, zh }: InkVideoProps) {
   const [playing, setPlaying] = useState(false);
   const [quality, setQuality] = useState('maxresdefault');
   const poster = useRef<HTMLButtonElement>(null);
