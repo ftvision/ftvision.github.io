@@ -16,7 +16,6 @@ import {
   type Topic,
   type Language,
 } from '@/types/content';
-import { extractHeadings } from './mdx';
 
 /** Directory where essay MDX files are stored */
 const ESSAYS_DIRECTORY = path.join(process.cwd(), 'content', 'essays');
@@ -145,14 +144,12 @@ function readEssayFile(slug: string): Essay | null {
   try {
     const frontmatter = validateFrontmatter(data);
     const stats = readingTime(content);
-    const toc = extractHeadings(content, { minLevel: 2, maxLevel: 3 });
 
     return {
       slug,
       ...frontmatter,
       content,
       readingTime: Math.ceil(stats.minutes),
-      toc,
     };
   } catch (error) {
     console.error(`Error parsing essay ${slug}:`, error);

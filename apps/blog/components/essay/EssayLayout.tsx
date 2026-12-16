@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import type { TocItem } from '@/types/content';
 import { cn } from '@/lib/utils';
 import { TableOfContents } from '@blog/ui';
 import { NoteProvider } from '../content/NoteContext';
@@ -9,14 +10,7 @@ import { ReferenceProvider } from '../content/ReferenceContext';
 // Import essay typography styles that use CSS custom properties
 import '@/styles/essay.css';
 
-export interface TocItem {
-  /** Unique identifier (typically the heading id) */
-  id: string;
-  /** Display text for the ToC entry */
-  title: string;
-  /** Heading level (2 = h2, 3 = h3, etc.) */
-  level: number;
-}
+export type { TocItem };
 
 export interface EssayLayoutProps {
   /** Essay header content (title, metadata, etc.) */

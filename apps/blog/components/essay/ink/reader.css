@@ -1131,7 +1131,6 @@ html:has(.ink-reader #tray:not([hidden])) {
 .ink-reader .writing blockquote p + p {
   margin-top: 1em;
 }
-.ink-reader .blank,
 .ink-reader .social,
 .ink-reader .sources,
 .ink-reader .comparison .side-label,
@@ -1139,9 +1138,6 @@ html:has(.ink-reader #tray:not([hidden])) {
 .ink-reader .copy-bar {
   font: 400 13px/1.65 var(--sans);
   color: var(--grey);
-}
-.ink-reader .blank {
-  padding: 16px 0 48px;
 }
 .ink-reader .social {
   margin: 1em 0;

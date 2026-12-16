@@ -3,7 +3,6 @@ import * as graphics from '@/components/content/claude-science';
 import type { ReferenceProps } from '@/components/content/Reference';
 import { Comparison, CopyBlock, InkImage, InkPost, InkVideo } from './InkMedia';
 
-export { InkProviders } from './InkProviders';
 export { getInkOptions } from './ink-options';
 
 type Children = { children?: ReactNode };

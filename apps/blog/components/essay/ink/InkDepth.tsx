@@ -1,5 +1,6 @@
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import type { Essay, Language } from '@/types/content';
+import { extractHeadings } from '@/lib/mdx';
 import type { EssayReadingDepth } from '@/lib/essay-reading';
 import { getInkComponents, getInkOptions } from './mdx';
 import { DepthBody, DepthMenu } from './DepthReader';
@@ -43,7 +44,7 @@ export function InkDepth({ essay, readingDepth }: { essay: Essay; readingDepth: 
 
   const full = splitChapters(essay.content);
   const condensed = splitChapters(argument ?? '');
-  const [index, ...headings] = essay.toc;
+  const [index, ...headings] = extractHeadings(essay.content);
   // Sidecars are also allowed to contain ordinary MDX without matching
   // chapters. In that case keep the three complete passes intact.
   if (

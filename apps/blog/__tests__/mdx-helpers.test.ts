@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { extractHeadings, stripFrontmatter } from '@/lib/mdx';
+import { extractHeadings } from '@/lib/mdx';
 
 describe('MDX Helper Functions', () => {
   describe('extractHeadings', () => {
@@ -68,44 +68,10 @@ More text
     });
   });
 
-  describe('stripFrontmatter', () => {
-    it('removes frontmatter from content', () => {
-      const content = `---
-title: Test
-date: 2024-01-01
----
-
-# Content Here
-
-Some text.`;
-
-      const result = stripFrontmatter(content);
-
-      expect(result).not.toContain('---');
-      expect(result).not.toContain('title: Test');
-      expect(result).toContain('# Content Here');
-      expect(result).toContain('Some text.');
-    });
-
-    it('returns original content if no frontmatter', () => {
-      const content = '# Just Content\n\nNo frontmatter here.';
-      const result = stripFrontmatter(content);
-
-      expect(result).toBe(content);
-    });
-
-    it('handles empty content', () => {
-      const result = stripFrontmatter('');
-      expect(result).toBe('');
-    });
-
-    it('handles frontmatter-only content', () => {
-      const content = `---
-title: Test
----
-`;
-      const result = stripFrontmatter(content);
-      expect(result).toBe('');
-    });
+  it('keeps duplicate anchors stable per document in both languages', () => {
+    const source = '## Opening\n### 小结\n## Opening\n### 小结';
+    const headings = extractHeadings(source);
+    expect(headings.map(({ id }) => id)).toEqual(['opening', '小结', 'opening-1', '小结-1']);
+    expect(extractHeadings(source)).toEqual(headings);
   });
 });

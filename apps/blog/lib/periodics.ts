@@ -17,7 +17,6 @@ import {
   type Topic,
   type Language,
 } from '@/types/content';
-import { extractHeadings } from './mdx';
 
 /** Directory where periodic MDX files are stored */
 const PERIODICS_DIRECTORY = path.join(process.cwd(), 'content', 'periodics');
@@ -135,14 +134,12 @@ function readPeriodicFile(slug: string): Periodic | null {
   try {
     const frontmatter = validatePeriodicFrontmatter(data);
     const stats = readingTime(content);
-    const toc = extractHeadings(content, { minLevel: 2, maxLevel: 2 });
 
     return {
       slug,
       ...frontmatter,
       content,
       readingTime: Math.ceil(stats.minutes),
-      toc,
     };
   } catch (error) {
     console.error(`Error parsing periodic ${slug}:`, error);
@@ -200,16 +197,6 @@ export function getPeriodicsByTopic(
   options: GetPeriodicsOptions = {}
 ): PeriodicMeta[] {
   return getAllPeriodics(options).filter((periodic) => periodic.topics.includes(topic));
-}
-
-/**
- * Get recent periodics (for home page)
- */
-export function getRecentPeriodics(
-  count: number = 5,
-  options: GetPeriodicsOptions = {}
-): PeriodicMeta[] {
-  return getAllPeriodics(options).slice(0, count);
 }
 
 /**

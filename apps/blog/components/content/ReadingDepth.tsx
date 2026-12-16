@@ -54,28 +54,6 @@ export interface PassContentProps {
   className?: string;
 }
 
-export interface ReadingDepthPointProps {
-  number?: number | string;
-  title: string;
-  claim: string;
-  explanation: string;
-  example?: string;
-  takeaway?: string;
-  className?: string;
-}
-
-export interface ReadingDepthExcerptProps {
-  number?: number | string;
-  title: string;
-  children: React.ReactNode;
-  className?: string;
-}
-
-export interface ReadingDepthListProps {
-  items: string[];
-  className?: string;
-}
-
 function useReadingDepth() {
   const context = React.useContext(ReadingDepthContext);
   if (!context) {
@@ -272,98 +250,6 @@ export function PassContent({ pass, children, className }: PassContentProps) {
       className={cn('reading-depth-pass', className)}
     >
       {children}
-    </div>
-  );
-}
-
-export function ReadingDepthPoint({
-  number,
-  title,
-  claim,
-  explanation,
-  example,
-  takeaway,
-  className,
-}: ReadingDepthPointProps) {
-  return (
-    <article className={cn('border-t border-border py-5 first:border-t-0', className)}>
-      <div className="mb-3 flex gap-3">
-        {number !== undefined && (
-          <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-border text-caption font-semibold text-figure-secondary">
-            {number}
-          </span>
-        )}
-        <div
-          role="heading"
-          aria-level={3}
-          className="m-0 text-body-lg font-semibold leading-snug text-figure-primary"
-        >
-          {title}
-        </div>
-      </div>
-      <div className="space-y-3 pl-10">
-        <p className="m-0 text-body-sm leading-relaxed text-figure-primary">
-          <span className="font-semibold">Claim: </span>
-          {claim}
-        </p>
-        <p className="m-0 text-body-sm leading-relaxed text-figure-secondary">
-          <span className="font-semibold text-figure-primary">Reason: </span>
-          {explanation}
-        </p>
-        {example ? (
-          <p className="m-0 text-body-sm leading-relaxed text-figure-secondary">
-            <span className="font-semibold text-figure-primary">Example: </span>
-            {example}
-          </p>
-        ) : null}
-        {takeaway ? (
-          <p className="m-0 border-l border-border pl-3 text-body-sm leading-relaxed text-figure-primary">
-            {takeaway}
-          </p>
-        ) : null}
-      </div>
-    </article>
-  );
-}
-
-export function ReadingDepthExcerpt({
-  number,
-  title,
-  children,
-  className,
-}: ReadingDepthExcerptProps) {
-  return (
-    <article className={cn('border-t border-border py-6 first:border-t-0', className)}>
-      <div className="mb-3 flex gap-3">
-        {number !== undefined && (
-          <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center border border-border text-caption font-semibold text-figure-secondary">
-            {number}
-          </span>
-        )}
-        <div
-          role="heading"
-          aria-level={3}
-          className="m-0 text-body-lg font-semibold leading-snug text-figure-primary"
-        >
-          {title}
-        </div>
-      </div>
-      <div className="space-y-3 pl-10 text-figure-secondary [&>p]:m-0 [&>p]:text-body-sm [&>p]:leading-relaxed">
-        {children}
-      </div>
-    </article>
-  );
-}
-
-export function ReadingDepthList({ items, className }: ReadingDepthListProps) {
-  return (
-    <div role="list" className={cn('space-y-3', className)}>
-      {items.map((item, index) => (
-        <div key={`${index}-${item}`} role="listitem" className="flex gap-3">
-          <span className="shrink-0 text-figure-muted">{index + 1}.</span>
-          <span>{item}</span>
-        </div>
-      ))}
     </div>
   );
 }

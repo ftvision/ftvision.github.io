@@ -1,4 +1,5 @@
-import { mdxOptions } from '@/lib/mdx-options';
+import remarkGfm from 'remark-gfm';
+import rehypeSlug from 'rehype-slug';
 
 // Only the parts of the rehype tree used here, including MDX's JSX extensions.
 type Node = {
@@ -63,5 +64,5 @@ export function getInkOptions(noteOffset = 0) {
       });
     };
   }
-  return { ...mdxOptions, rehypePlugins: [...mdxOptions.rehypePlugins, inkBlocks] };
+  return { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug, inkBlocks] };
 }
