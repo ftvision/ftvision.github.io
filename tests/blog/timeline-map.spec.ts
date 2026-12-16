@@ -136,26 +136,17 @@ test.describe('TimelineMap Component', () => {
     await page.goto('http://localhost:6006/iframe.html?id=blog-content-timelinemap--hero-mode');
     await page.waitForTimeout(2000);
 
-    // Find the table view button and click it
-    const tableButton = page.locator('button', { hasText: 'Table' });
-    await expect(tableButton).toBeVisible();
+    const timeline = page.locator('.timeline-map');
+    const tableButton = timeline.getByRole('button', { name: 'Table', exact: true });
+    const mapButton = timeline.getByRole('button', { name: /Map$/ });
     await tableButton.click();
+    await expect(tableButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(timeline.getByRole('table')).toBeVisible();
 
-    // Wait for table to render
-    await page.waitForTimeout(500);
-
-    // Verify table is visible
-    const table = page.locator('table');
-    await expect(table).toBeVisible();
-
-    // Click map button to switch back
-    const mapButton = page.locator('button', { hasText: 'Map' });
     await mapButton.click();
-    await page.waitForTimeout(500);
-
-    // SVG should be visible again
-    const svg = page.locator('svg[role="img"]');
-    await expect(svg).toBeVisible();
+    await expect(mapButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(timeline.getByRole('table')).toHaveCount(0);
+    await expect(timeline.locator('svg[role="img"]')).toBeVisible();
   });
 
   test('Table view shows pagination controls', async ({ page }) => {
