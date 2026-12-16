@@ -1,9 +1,7 @@
 {
   "nav.essays": "Essays",
-  "nav.periodics": "Periodics",
   "nav.series": "Series",
   "nav.about": "About",
-  "nav.home": "Home",
 
   "site.name": "Algo Mind",
 
@@ -14,14 +12,6 @@
   "type.narrative": "Narrative",
 
   "periodic.type.digest": "Digest",
-  "periodic.type.changelog": "Changelog",
-  "periodic.type.notes": "Notes",
-
-  "series.category.resources": "Resources",
-  "series.category.bibliography": "Bibliography",
-  "series.category.reading-list": "Reading List",
-  "series.category.tools": "Tools",
-  "series.category.writing-series": "Writing Series",
 
   "topic.technical": "Technical",
   "topic.ai": "AI",
@@ -33,9 +23,6 @@
   "topic.writing": "Writing",
 
   "filter.all": "All",
-  "filter.type": "Type",
-  "filter.topics": "Topics",
-  "filter.category": "Category",
   "filter.clear": "Clear filters",
   "filter.byType": "Filter by type",
   "filter.byTopic": "Filter by topic",
@@ -44,25 +31,11 @@
   "filter.noResults": "No essays found",
 
   "essay.readingTime": "{minutes} min read",
-  "essay.draft": "Draft",
   "essay.related.heading": "Related",
 
-  "periodic.issue": "Issue #{issue}",
-  "periodic.readingTime": "{minutes} min read",
-  "periodics.title": "Periodics",
-  "periodics.description": "Curated digests, changelogs, and notes",
   "periodics.empty": "No periodics found",
-  "periodics.results": "{count} periodics",
-  "periodics.results.singular": "1 periodic",
 
-  "series.updated": "Updated {date}",
-  "series.created": "Created {date}",
-  "series.items": "{count} items",
-  "series.title": "Series",
-  "series.description": "Curated resources, bibliographies, and reading lists",
   "series.empty": "No series found",
-  "series.results": "{count} series",
-  "series.results.singular": "1 series",
 
   "home.intro": "I trained as a cognitive psychologist. Now I build AI agents and developer tools. I write about how people and machines think.",
   "home.writing": "Latest writing",
@@ -86,21 +59,5 @@
   "essays.read": "Read \"{title}\"",
   "essays.listLabel": "Essays",
 
-  "footer.copyright": "© {year} All rights reserved.",
-  "footer.builtWith": "Built with Next.js",
-
-  "language.switch": "Switch language",
-  "language.current": "Current language: {language}",
-
-  "theme.switch": "Toggle theme",
-  "theme.light": "Switch to light mode",
-  "theme.dark": "Switch to dark mode",
-
-  "menu.open": "Open menu",
-  "menu.close": "Close menu",
-  "menu.theme": "Theme",
-  "menu.language": "Language",
-
-  "loading": "Loading...",
-  "error": "Something went wrong"
+  "footer.copyright": "© {year} All rights reserved."
 }

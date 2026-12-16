@@ -1,9 +1,7 @@
 {
   "nav.essays": "文章",
-  "nav.periodics": "文摘",
   "nav.series": "系列",
   "nav.about": "关于",
-  "nav.home": "首页",
 
   "site.name": "思算",
 
@@ -14,14 +12,6 @@
   "type.narrative": "叙事",
 
   "periodic.type.digest": "文摘",
-  "periodic.type.changelog": "更新日志",
-  "periodic.type.notes": "笔记",
-
-  "series.category.resources": "资源",
-  "series.category.bibliography": "文献",
-  "series.category.reading-list": "阅读清单",
-  "series.category.tools": "工具",
-  "series.category.writing-series": "写作系列",
 
   "topic.technical": "技术",
   "topic.ai": "AI",
@@ -33,9 +23,6 @@
   "topic.writing": "写作",
 
   "filter.all": "全部",
-  "filter.type": "类型",
-  "filter.topics": "主题",
-  "filter.category": "分类",
   "filter.clear": "清除筛选",
   "filter.byType": "按类型筛选",
   "filter.byTopic": "按主题筛选",
@@ -44,25 +31,11 @@
   "filter.noResults": "没有找到文章",
 
   "essay.readingTime": "阅读时间 {minutes} 分钟",
-  "essay.draft": "草稿",
   "essay.related.heading": "相关",
 
-  "periodic.issue": "第 {issue} 期",
-  "periodic.readingTime": "阅读时间 {minutes} 分钟",
-  "periodics.title": "文摘",
-  "periodics.description": "精选文摘、更新日志和笔记",
   "periodics.empty": "没有找到文摘",
-  "periodics.results": "{count} 篇文摘",
-  "periodics.results.singular": "1 篇文摘",
 
-  "series.updated": "更新于 {date}",
-  "series.created": "创建于 {date}",
-  "series.items": "{count} 项",
-  "series.title": "系列",
-  "series.description": "精选资源、文献和阅读清单",
   "series.empty": "没有找到系列",
-  "series.results": "{count} 个系列",
-  "series.results.singular": "1 个系列",
 
   "home.intro": "我学的是认知心理学，现在做 AI 智能体和开发者工具。我在这里写人和机器如何思考。",
   "home.writing": "最近文章",
@@ -86,21 +59,5 @@
   "essays.read": "阅读《{title}》",
   "essays.listLabel": "文章列表",
 
-  "footer.copyright": "© {year} 版权所有",
-  "footer.builtWith": "使用 Next.js 构建",
-
-  "language.switch": "切换语言",
-  "language.current": "当前语言：{language}",
-
-  "theme.switch": "切换主题",
-  "theme.light": "切换到浅色模式",
-  "theme.dark": "切换到深色模式",
-
-  "menu.open": "打开菜单",
-  "menu.close": "关闭菜单",
-  "menu.theme": "主题",
-  "menu.language": "语言",
-
-  "loading": "加载中...",
-  "error": "出错了"
+  "footer.copyright": "© {year} 版权所有"
 }

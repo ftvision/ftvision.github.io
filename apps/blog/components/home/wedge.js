@@ -58,7 +58,6 @@ export function mountHome(page, visit) {
     clearTimeout(cueTimer);
     clearTimeout(openTimer);
     page.classList.remove('holding');
-    cat.classList.remove('ready');
     clearTimeout(windupTimer);
     if (gesture.press && menu.inert && cat.dataset.action === 'ready') motion.resume();
     gesture.press = null;

@@ -6,11 +6,6 @@ export {
   useThemeMounted,
   type ThemeProviderProps,
 } from './ThemeProvider';
-export {
-  ModeToggle,
-  ThemeToggle,
-  type ModeToggleProps,
-  type ThemeToggleProps,
-} from './ModeToggle';
+export { ModeToggle, type ModeToggleProps } from './ModeToggle';
 export { ThemeSelector, type ThemeSelectorProps } from './ThemeSelector';
 export { LanguageToggle, type LanguageToggleProps } from './LanguageToggle';

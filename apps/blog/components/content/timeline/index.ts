@@ -28,9 +28,6 @@ export type {
 
 // Re-export utilities
 export {
-  createDecadePeriodAssigner,
-  createYearPeriodAssigner,
-  createMonthPeriodAssigner,
   createDefaultPeriodAssigner,
   resolveCategories,
   getCategoryColor,

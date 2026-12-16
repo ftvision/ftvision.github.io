@@ -42,5 +42,4 @@ export {
   type LanguageProviderProps,
   useLanguage,
   useLanguageMounted,
-  useLanguageFromPath,
 } from './context';
